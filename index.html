@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Musify — Your sound. Your space.</title>
+<meta name="description" content="Musify is a free music app for Android and Windows by NIVIZLY. No ads, synced lyrics, Wrapped, crossfade, and one account across your phone and PC." />
+<meta property="og:title" content="Musify — Your sound. Your space." />
+<meta property="og:description" content="Free music for Android and Windows. No ads. Made in Sri Lanka by NIVIZLY." />
+<meta property="og:image" content="images/pc-home.jpg" />
+<link rel="icon" href="images/favicon.png" />
+<style>
+  :root { --accent: #1ed760; --text: #fff; --sub: #b8b8c0; --line: rgba(255,255,255,.1); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--text); background: #07080a; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .bg i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(120px); opacity: .45; animation: drift 18s ease-in-out infinite alternate; }
+  .bg i:nth-child(1) { background: #1ed760; top: -25vmax; left: -15vmax; opacity: .28; }
+  .bg i:nth-child(2) { background: #6c5cff; top: 10vmax; right: -25vmax; animation-duration: 22s; }
+  .bg i:nth-child(3) { background: #ff4fa3; bottom: -30vmax; left: 20vmax; opacity: .3; animation-duration: 26s; }
+  @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+  .wrap { width: min(1180px, 92vw); margin: 0 auto; }
+  .glass { background: rgba(255,255,255,.05); backdrop-filter: blur(24px) saturate(1.4); border: 1px solid var(--line); }
+  nav { position: sticky; top: 14px; z-index: 10; margin-top: 14px; }
+  nav .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 10px 18px; border-radius: 999px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; letter-spacing: -.5px; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; background: #f3f2fc; padding: 3px; }
+  nav .links { display: flex; gap: 22px; color: var(--sub); font-weight: 600; font-size: 15px; }
+  nav .links a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 800; font-size: 16px; transition: transform .2s, filter .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px) scale(1.02); }
+  .btn.primary { background: var(--accent); color: #000; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.3); }
+  .btn.ghost:hover { background: rgba(255,255,255,.08); }
+  .btn.small { padding: 9px 18px; font-size: 14px; }
+  .btn svg { width: 22px; height: 22px; }
+  header.hero { text-align: center; padding: 90px 0 30px; }
+  .kicker { text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 800; color: var(--accent); }
+  h1 { font-size: clamp(44px, 8vw, 96px); line-height: 1; letter-spacing: -3px; margin: 16px 0; font-weight: 900; }
+  h1 span { background: linear-gradient(90deg, #1ed760, #6c5cff 55%, #ff4fa3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2vw, 21px); color: var(--sub); max-width: 720px; margin: 0 auto 30px; line-height: 1.55; }
+  .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .note { color: var(--sub); font-size: 13px; margin-top: 14px; }
+  .showcase { position: relative; margin: 60px auto 0; max-width: 1100px; }
+  .showcase .pc { border-radius: 18px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 0 1px var(--line); transform: perspective(1600px) rotateX(6deg); transform-origin: top; }
+  .showcase .phone { position: absolute; width: 22%; right: -2%; bottom: -10%; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 0 1px var(--line); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  section { padding: 110px 0 0; }
+  h2 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -1.5px; margin: 10px 0 14px; line-height: 1.05; }
+  .sub { color: var(--sub); font-size: 18px; max-width: 680px; line-height: 1.55; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 36px; }
+  .feature { padding: 24px; border-radius: 20px; transition: transform .25s, background .25s; }
+  .feature:hover { transform: translateY(-4px); background: rgba(255,255,255,.08); }
+  .feature .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(30,215,96,.14); color: var(--accent); font-size: 22px; margin-bottom: 14px; }
+  .feature h3 { margin: 0 0 6px; font-size: 19px; }
+  .feature p { margin: 0; color: var(--sub); line-height: 1.5; }
+  .phones { display: flex; gap: 28px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 4px 30px; scrollbar-width: thin; }
+  .phones figure { margin: 0; flex: 0 0 min(260px, 72vw); text-align: center; scroll-snap-align: center; }
+  .phones img { cursor: zoom-in; }
+  .phones img { border-radius: 30px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px var(--line); transition: transform .3s; }
+  .phones figure:hover img { transform: translateY(-8px) rotate(-1deg); }
+  figcaption { color: var(--sub); margin-top: 14px; font-weight: 600; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
+  .gallery figure { margin: 0; }
+  .gallery img { border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 0 1px var(--line); cursor: zoom-in; transition: transform .3s; }
+  .gallery img:hover { transform: scale(1.015); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .split img { border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px var(--line); }
+  .check { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .check li { display: flex; gap: 10px; color: var(--sub); font-size: 17px; }
+  .check li::before { content: "✓"; color: var(--accent); font-weight: 900; }
+  .dev { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding: 40px; border-radius: 28px; }
+  .dev img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); padding: 5px; }
+  .dev h2 { margin-top: 0; }
+  .download { text-align: center; padding: 60px 30px; border-radius: 30px; background: radial-gradient(circle at 15% 20%, rgba(30,215,96,.25), transparent 50%), radial-gradient(circle at 85% 80%, rgba(108,92,255,.3), transparent 50%), rgba(255,255,255,.04); }
+  .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 16px; margin-top: 30px; }
+  .platform { padding: 26px; border-radius: 22px; text-align: left; }
+  .platform h3 { margin: 6px 0; font-size: 22px; }
+  .platform p { color: var(--sub); margin: 0 0 18px; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary { cursor: pointer; font-size: 18px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--sub); line-height: 1.6; margin: 12px 0 0; }
+  footer { padding: 70px 0 40px; color: var(--sub); text-align: center; font-size: 14px; }
+  footer .brand { justify-content: center; margin-bottom: 10px; color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 70px; }
+  .stat { padding: 22px 24px; border-radius: 22px; text-align: left; }
+  .stat b { display: block; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.5px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--sub); font-weight: 600; font-size: 14px; }
+  .stat.hl b { background: linear-gradient(90deg, #1ed760, #6c5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .platform { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .platform .pic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 10px; }
+  .platform .pic svg { width: 30px; height: 30px; }
+  .platform.android .pic { background: rgba(61,220,132,.16); color: #3ddc84; }
+  .platform.windows .pic { background: rgba(63,169,255,.16); color: #3fa9ff; }
+  .platform .meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--sub); font-size: 13.5px; margin: 0 0 18px; }
+  .platform .meta i { font-style: normal; color: #fff; font-weight: 700; }
+  .platform .count { font-size: 13.5px; color: var(--sub); margin-top: 12px; }
+  .platform.recommended { border-color: rgba(30,215,96,.6); box-shadow: 0 0 0 1px rgba(30,215,96,.4), 0 20px 60px rgba(30,215,96,.12); }
+  .platform .tag { position: absolute; top: 18px; right: 18px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--accent); color: #000; display: none; }
+  .platform.recommended .tag { display: block; }
+  .btn.disabled { opacity: .45; pointer-events: none; }
+  .platform .btn { align-self: flex-start; margin-top: auto; }
+  .all-versions { margin-top: 16px; color: var(--sub); font-size: 14px; }
+  .all-versions a { text-decoration: underline; }
+  .news { padding: 30px 34px; border-radius: 24px; margin-top: 30px; text-align: left; }
+  .news h3 { margin: 18px 0 6px; font-size: 18px; }
+  .news ul { margin: 6px 0; padding-left: 20px; color: var(--sub); line-height: 1.7; }
+  .news .when { color: var(--sub); font-size: 14px; }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); backdrop-filter: blur(10px); display: none; place-items: center; z-index: 50; cursor: zoom-out; padding: 3vw; }
+  .lightbox.on { display: grid; }
+  .lightbox img { max-height: 92vh; border-radius: 14px; }
+  @media (max-width: 860px) {
+    nav .links { display: none; }
+    .split, .dev, .gallery, .platforms { grid-template-columns: 1fr; }
+    .dev { text-align: center; justify-items: center; }
+    .showcase .phone { width: 34%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<nav class="wrap">
+  <div class="bar glass">
+    <a class="brand" href="#top"><img src="images/logo.png" alt="" /> musify.</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#android">Android</a>
+      <a href="#windows">Windows</a>
+      <a href="#developer">Developer</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn primary small" href="#download">Download</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="kicker">Free · No ads · Android &amp; Windows</div>
+  <h1>Your sound.<br /><span>Your space.</span></h1>
+  <p class="lead">Musify is a music app that feels like you: millions of songs, synced lyrics, your own Wrapped, studio-style sound, and one account that keeps your library on your phone and your PC.</p>
+  <div class="ctas">
+    <a class="btn primary" id="hero-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 1 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+      Download for Android
+    </a>
+    <a class="btn ghost" id="hero-windows" href="https://github.com/Garuka-Perera/musify-releases/releases">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg>
+      Download for Windows
+    </a>
+  </div>
+  <p class="note">Made in Sri Lanka by NIVIZLY · <span id="hero-version">Free for Android and Windows</span></p>
+  <div class="showcase reveal">
+    <div class="pc"><img src="images/pc-home.jpg" alt="Musify for Windows: Home with Daily Mixes, Wrapped and synced lyrics" /></div>
+    <div class="phone"><img src="images/phone-home.jpg" alt="Musify for Android: Home screen" /></div>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat glass hl reveal"><b data-count="total">—</b><span>Total downloads</span></div>
+    <div class="stat glass reveal"><b data-count="android">—</b><span>Android downloads</span></div>
+    <div class="stat glass reveal"><b data-count="windows">—</b><span>Windows downloads</span></div>
+    <div class="stat glass reveal"><b id="stat-version">—</b><span>Latest version</span></div>
+  </div>
+</header>
+
+<section class="wrap" id="features">
+  <div class="kicker">Everything you love</div>
+  <h2 class="reveal">Built for people who live in their music.</h2>
+  <p class="sub reveal">Every feature works the same on your phone and your PC.</p>
+  <div class="features">
+    <div class="feature glass reveal"><div class="ic">✦</div><h3>Your Wrapped</h3><p>Your year in music: top songs, top artists, minutes listened and your listening personality, as animated stories.</p></div>
+    <div class="feature glass reveal"><div class="ic">♫</div><h3>Made for you</h3><p>Daily Mixes, New releases and Trending songs picked by the genres and languages you actually play: Sri Lankan and international.</p></div>
+    <div class="feature glass reveal"><div class="ic">❝</div><h3>Synced lyrics</h3><p>Lyrics that follow the song from LRCLIB and YouTube Music, with a full-screen view.</p></div>
+    <div class="feature glass reveal"><div class="ic">≋</div><h3>Studio sound</h3><p>Crossfade up to 12 seconds, gapless playback, volume levelling, an equalizer, and Slowed + reverb or Nightcore.</p></div>
+    <div class="feature glass reveal"><div class="ic">◉</div><h3>Feel the beat</h3><p>The cover pulses with the bass, and on Android your phone can vibrate on the beat.</p></div>
+    <div class="feature glass reveal"><div class="ic">☁</div><h3>One free account</h3><p>Sign in on any phone or PC and your liked songs, playlists, followed artists and Wrapped are there.</p></div>
+    <div class="feature glass reveal"><div class="ic">⇩</div><h3>Import from Spotify</h3><p>Paste a playlist link and Musify finds every song. YouTube Music playlists work too.</p></div>
+    <div class="feature glass reveal"><div class="ic">⤓</div><h3>Offline</h3><p>Download songs and keep listening without a connection.</p></div>
+    <div class="feature glass reveal"><div class="ic">★</div><h3>Follow artists</h3><p>Big artist pages, their newest songs on your Home, and exact album track lists.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="android">
+  <div class="kicker">Android</div>
+  <h2 class="reveal">Your music, in your pocket.</h2>
+  <p class="sub reveal">Floating glass controls, a home-screen widget, and updates that install right inside the app.</p>
+  <div class="phones">
+    <figure class="reveal"><img src="images/phone-home.jpg" alt="Musify Android Home" loading="lazy" /><figcaption>Home &amp; Made for you</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-player.jpg" alt="Musify Android Now Playing" loading="lazy" /><figcaption>Now Playing</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-wrapped.jpg" alt="Musify Wrapped on Android" loading="lazy" /><figcaption>Your Wrapped</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-library.jpg" alt="Musify Android library" loading="lazy" /><figcaption>Library &amp; followed artists</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-settings.jpg" alt="Musify Android settings" loading="lazy" /><figcaption>Sound effects &amp; Spotify import</figcaption></figure>
+  </div>
+  <p class="sub" style="text-align:center;margin-top:10px;font-size:14px" id="swipeHint">Swipe to see more →</p>
+</section>
+
+<section class="wrap" id="windows">
+  <div class="kicker">Windows</div>
+  <h2 class="reveal">A desktop player made of glass.</h2>
+  <p class="sub reveal">A Spotify-style layout with Windows 11 acrylic, a live lyrics panel, queue, equalizer and media keys.</p>
+  <div class="gallery">
+    <figure class="reveal"><img src="images/pc-lyrics.jpg" alt="Lyrics panel" /><figcaption>Lyrics that follow the song</figcaption></figure>
+    <figure class="reveal"><img src="images/pc-artist.jpg" alt="Artist page" /><figcaption>Artist pages with Follow</figcaption></figure>
+    <figure class="reveal"><img src="images/pc-home-scrolled.jpg" alt="New releases and trending" /><figcaption>New releases and trending, by your genres</figcaption></figure>
+    <figure class="reveal"><img src="images/pc-sound.jpg" alt="Sound settings" /><figcaption>Effects, equalizer and crossfade</figcaption></figure>
+    <figure class="reveal"><img src="images/pc-album.jpg" alt="Album page" /><figcaption>Exact album track lists</figcaption></figure>
+    <figure class="reveal"><img src="images/pc-search.jpg" alt="Search" /><figcaption>Search everything</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="split">
+    <div>
+      <div class="kicker">Wrapped</div>
+      <h2 class="reveal">Your year, told in stories.</h2>
+      <p class="sub reveal">Musify counts every song you really listen to. At any time of the year, open your Wrapped to see your top artists, your song of the year, when you listen most, and your listening personality.</p>
+      <ul class="check reveal">
+        <li>Top songs and artists</li>
+        <li>Minutes listened and your biggest month</li>
+        <li>Save "Your Top Songs" as a playlist</li>
+      </ul>
+    </div>
+    <img class="reveal" src="images/pc-wrapped-2.jpg" alt="Musify Wrapped: your top artists" />
+  </div>
+</section>
+
+<section class="wrap" id="developer">
+  <div class="dev glass reveal">
+    <img src="images/nivizly.jpg" alt="NIVIZLY, the developer of Musify" />
+    <div>
+      <div class="kicker">Meet the developer</div>
+      <h2>NIVIZLY</h2>
+      <p class="sub">Hi, I'm NIVIZLY, a music lover and developer from Sri Lanka. I designed and built Musify because I wanted a music app that feels personal, plays fast, and respects the people who use it. No ads, no tracking: just music.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="download">
+  <div class="download reveal">
+    <div class="kicker">Get Musify</div>
+    <h2>Start listening for free.</h2>
+    <p class="sub" style="margin: 0 auto">Every download comes straight from Musify's official release page.</p>
+    <div class="platforms">
+      <div class="platform android glass" id="card-android">
+        <span class="tag">For this device</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 1 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></div>
+        <h3>Musify for Android</h3>
+        <p class="meta"><span>Version <i data-v="android">—</i></span><span>Size <i data-size="android">—</i></span><span>Android 10+</span></p>
+        <p>Download the APK and open it. Android asks once to allow the install. After that, updates install inside the app.</p>
+        <a class="btn primary" id="dl-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">Download APK</a>
+        <div class="count"><span data-count="android">—</span> downloads</div>
+      </div>
+      <div class="platform windows glass" id="card-windows">
+        <span class="tag">For this device</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg></div>
+        <h3>Musify for Windows</h3>
+        <p class="meta"><span>Version <i data-v="windows">—</i></span><span>Size <i data-size="windows">—</i></span><span>Windows 10 &amp; 11</span></p>
+        <p>Download the installer and run it. Musify adds itself to the Start menu and updates itself.</p>
+        <a class="btn primary" id="dl-windows" href="https://github.com/Garuka-Perera/musify-releases/releases">Download installer</a>
+        <div class="count"><span data-count="windows">—</span> downloads</div>
+      </div>
+    </div>
+    <p class="all-versions">Looking for an older version? <a href="https://github.com/Garuka-Perera/musify-releases/releases">See all releases</a></p>
+  </div>
+  <div class="news glass reveal" id="news" hidden>
+    <div class="kicker">What's new</div>
+    <h2 id="news-title" style="margin-bottom: 4px">Latest update</h2>
+    <div class="when" id="news-when"></div>
+    <div id="news-body"></div>
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <h2 class="reveal">Questions</h2>
+  <details><summary>Is Musify free?</summary><p>Yes. Musify is free and has no ads.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. An account is optional. Create one (free) if you want your library on more than one phone or PC.</p></details>
+  <details><summary>How do updates work?</summary><p>Musify checks for new versions itself. On Android 1.6.7 and later, and on Windows, updates download and install from inside the app, and every download is checked before installing.</p></details>
+  <details><summary>Why does Android warn me when installing?</summary><p>Musify is installed directly rather than from the Play Store, so Android asks you to allow the install once. Only download Musify from this site or its official releases page.</p></details>
+  <details><summary>Where does the music come from?</summary><p>Musify plays music from YouTube Music. Musify isn't affiliated with YouTube, Google or Spotify.</p></details>
+</section>
+
+<footer class="wrap">
+  <div class="brand"><img src="images/logo.png" alt="" /> musify.</div>
+  Made with ♥ in Sri Lanka by NIVIZLY · © 2026<br />
+  <a href="https://github.com/Garuka-Perera/musify-releases">Releases on GitHub</a>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt="" /></div>
+<script>
+  // Live download numbers and direct links from GitHub Releases (GitHub counts every download).
+  {
+    const REPO = "Garuka-Perera/musify-releases";
+    const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n.toLocaleString());
+    const size = (b) => (b >= 1048576 ? (b / 1048576).toFixed(0) + " MB" : Math.round(b / 1024) + " KB");
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const countUp = (el, n) => {
+      const start = performance.now(), dur = 1200;
+      const step = (t) => { const k = Math.min(1, (t - start) / dur); el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? (el.textContent = fmt(n)) : requestAnimationFrame(step);
+    };
+    const kindOf = (a) => (/\.apk$/i.test(a.name) ? "android" : /\.(exe|msi)$/i.test(a.name) ? "windows" : null);
+    const versionOf = (r) => (r.tag_name || r.name || "").replace(/^(android|windows)-?/i, "").replace(/^v/i, "");
+    // Recommend the right download for this device.
+    const ua = navigator.userAgent;
+    const device = /Android/i.test(ua) ? "android" : /Windows/i.test(ua) ? "windows" : null;
+    if (device) document.getElementById("card-" + device).classList.add("recommended");
+    function show(releases) {
+      const totals = { android: 0, windows: 0 }, latest = {};
+      for (const r of releases) {
+        if (r.draft) continue;
+        for (const a of r.assets || []) {
+          const k = kindOf(a);
+          if (!k) continue;
+          totals[k] += a.download_count || 0;
+          if (!latest[k] && !r.prerelease) latest[k] = { asset: a, release: r };
+        }
+      }
+      const all = { ...totals, total: totals.android + totals.windows };
+      document.querySelectorAll("[data-count]").forEach((el) => countUp(el, all[el.dataset.count] || 0));
+      for (const k of ["android", "windows"]) {
+        const l = latest[k], btn = document.getElementById("dl-" + k), hero = document.getElementById("hero-" + k);
+        if (l) {
+          btn.href = hero.href = l.asset.browser_download_url;
+          document.querySelector(`[data-v="${k}"]`).textContent = versionOf(l.release);
+          document.querySelector(`[data-size="${k}"]`).textContent = size(l.asset.size);
+        } else if (k === "windows") {
+          btn.textContent = "Coming soon";
+          btn.classList.add("disabled");
+          document.querySelector('[data-v="windows"]').textContent = "coming soon";
+        }
+      }
+      const newest = releases.find((r) => !r.draft && !r.prerelease && (r.assets || []).some(kindOf));
+      if (newest) {
+        const v = versionOf(newest);
+        document.getElementById("stat-version").textContent = v;
+        document.getElementById("hero-version").textContent = "Latest version " + v;
+        // What's new, from the release notes (headings and bullet points).
+        const lines = String(newest.body || "").split(/\r?\n/);
+        let html = "", inList = false;
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (/^#{1,2}\s/.test(line)) continue; // the release title is already shown
+          if (/^#{3,}\s/.test(line)) { if (inList) { html += "</ul>"; inList = false; } html += `<h3>${esc(line.replace(/^#+\s*/, ""))}</h3>`; }
+          else if (/^[-*•]\s/.test(line)) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${esc(line.replace(/^[-*•]\s*/, ""))}</li>`; }
+        }
+        if (inList) html += "</ul>";
+        if (html) {
+          document.getElementById("news-title").textContent = newest.name || "Musify " + v;
+          document.getElementById("news-when").textContent = new Date(newest.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+          document.getElementById("news-body").innerHTML = html;
+          document.getElementById("news").hidden = false;
+        }
+      }
+    }
+    // GitHub allows 60 lookups an hour per visitor, so keep the answer for 10 minutes.
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem("musify-releases") || "null"); } catch {}
+    if (cached && Date.now() - cached.at < 600000) show(cached.data);
+    else
+      fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { Accept: "application/vnd.github+json" } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data) => { show(data); try { localStorage.setItem("musify-releases", JSON.stringify({ at: Date.now(), data })); } catch {} })
+        .catch(() => { if (cached) show(cached.data); });
+  }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const box = document.getElementById("lightbox");
+  document.querySelectorAll(".gallery img, .split img, .phones img").forEach((img) =>
+    img.addEventListener("click", () => { box.querySelector("img").src = img.src; box.querySelector("img").alt = img.alt; box.classList.add("on"); }));
+  box.addEventListener("click", () => box.classList.remove("on"));
+  addEventListener("keydown", (e) => e.key === "Escape" && box.classList.remove("on"));
+</script>
+</body>
+</html>
