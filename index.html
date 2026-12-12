@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Musify — Your sound. Your space.</title>
-<meta name="description" content="Musify is a free music app for Android and Windows by NIVIZLY. No ads, synced lyrics, Wrapped, crossfade, and one account across your phone and PC." />
+<meta name="description" content="Musify is a free music app for Android and Windows by NIVIZLY. No ads, synced lyrics, Wrapped, friends and charts, and one account across your phone and PC." />
 <meta property="og:title" content="Musify — Your sound. Your space." />
 <meta property="og:description" content="Free music for Android and Windows. No ads. Made in Sri Lanka by NIVIZLY." />
 <meta property="og:image" content="images/pc-home.jpg" />
@@ -43,6 +43,11 @@
   .btn.small { padding: 9px 18px; font-size: 14px; }
   .btn svg { width: 22px; height: 22px; }
   header.hero { text-align: center; padding: 90px 0 30px; }
+  .ver { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 0; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--line); font-size: 13.5px; color: var(--sub); }
+  .ver b { color: #fff; } .ver .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .notes { margin: 22px auto 0; max-width: 760px; padding: 22px 26px; border-radius: 22px; }
+  .notes h3 { margin: 0 0 8px; font-size: 18px; } .notes h4 { margin: 14px 0 6px; font-size: 15px; color: var(--accent); }
+  .notes ul { margin: 6px 0 0; padding-left: 20px; color: var(--sub); line-height: 1.6; } .notes p { color: var(--sub); margin: 6px 0 0; }
   .kicker { text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 800; color: var(--accent); }
   h1 { font-size: clamp(44px, 8vw, 96px); line-height: 1; letter-spacing: -3px; margin: 16px 0; font-weight: 900; }
   h1 span { background: linear-gradient(90deg, #1ed760, #6c5cff 55%, #ff4fa3); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -180,22 +185,23 @@
   <h2 class="reveal">Built for people who live in their music.</h2>
   <p class="sub reveal">Every feature works the same on your phone and your PC.</p>
   <div class="features">
-    <div class="feature glass reveal"><div class="ic">✦</div><h3>Your Wrapped</h3><p>Your year in music: top songs, top artists, minutes listened and your listening personality, as animated stories.</p></div>
-    <div class="feature glass reveal"><div class="ic">♫</div><h3>Made for you</h3><p>Daily Mixes, New releases and Trending songs picked by the genres and languages you actually play: Sri Lankan and international.</p></div>
-    <div class="feature glass reveal"><div class="ic">❝</div><h3>Synced lyrics</h3><p>Lyrics that follow the song from LRCLIB and YouTube Music, with a full-screen view.</p></div>
-    <div class="feature glass reveal"><div class="ic">≋</div><h3>Studio sound</h3><p>Crossfade up to 12 seconds, gapless playback, volume levelling, an equalizer, and Slowed + reverb or Nightcore.</p></div>
-    <div class="feature glass reveal"><div class="ic">◉</div><h3>Feel the beat</h3><p>The cover pulses with the bass, and on Android your phone can vibrate on the beat.</p></div>
-    <div class="feature glass reveal"><div class="ic">☁</div><h3>One free account</h3><p>Sign in on any phone or PC and your liked songs, playlists, followed artists and Wrapped are there.</p></div>
-    <div class="feature glass reveal"><div class="ic">⇩</div><h3>Import from Spotify</h3><p>Paste a playlist link and Musify finds every song. YouTube Music playlists work too.</p></div>
-    <div class="feature glass reveal"><div class="ic">⤓</div><h3>Offline</h3><p>Download songs and keep listening without a connection.</p></div>
-    <div class="feature glass reveal"><div class="ic">★</div><h3>Follow artists</h3><p>Big artist pages, their newest songs on your Home, and exact album track lists.</p></div>
+    <div class="feature glass reveal"><div class="ic">◐</div><h3>Liquid glass</h3><p>See-through glass controls, a dock that folds away while you scroll, AMOLED black and 12 accent colours.</p></div>
+    <div class="feature glass reveal"><div class="ic">◉</div><h3>Feel the beat</h3><p>The cover, glow and seek bar move with the bass, and your phone can tap along with every kick.</p></div>
+    <div class="feature glass reveal"><div class="ic">☺</div><h3>Friends &amp; community</h3><p>See what friends are playing, message them privately, chat with the community and listen together in a Jam.</p></div>
+    <div class="feature glass reveal"><div class="ic">♛</div><h3>Charts</h3><p>Today, this week and all time: see who listens the most, with profile pictures. Stay off the boards if you like.</p></div>
+    <div class="feature glass reveal"><div class="ic">❝</div><h3>Lyrics that sing along</h3><p>Synced karaoke lyrics, with translation and Latin letters for Sinhala, Tamil and Hindi songs.</p></div>
+    <div class="feature glass reveal"><div class="ic">≋</div><h3>Studio sound</h3><p>Gapless or fades up to 12 seconds, volume levelling, an equalizer with bass boost, Slowed + reverb and Nightcore.</p></div>
+    <div class="feature glass reveal"><div class="ic">✦</div><h3>Your Wrapped</h3><p>Your year in music as animated stories: top songs, artists, minutes and languages. Plus stats any day.</p></div>
+    <div class="feature glass reveal"><div class="ic">☁</div><h3>One free account</h3><p>Your likes, playlists and history on every phone and PC. Pick up a song on your PC where your phone left off.</p></div>
+    <div class="feature glass reveal"><div class="ic">⟳</div><h3>Updates itself</h3><p>New versions download and install by themselves while you're not listening. Import from Spotify, offline downloads and more.</p></div>
   </div>
 </section>
 
 <section class="wrap" id="android">
   <div class="kicker">Android</div>
   <h2 class="reveal">Your music, in your pocket.</h2>
-  <p class="sub reveal">Floating glass controls, a home-screen widget, and updates that install right inside the app.</p>
+  <p class="sub reveal">Liquid glass, covers that move to the bass, friends and messages, a home-screen widget, and updates that install by themselves.</p>
+  <div class="ver reveal" data-badge="android"><span class="dot"></span><span>Checking the latest version…</span></div>
   <div class="phones">
     <figure class="reveal"><img src="images/phone-home.jpg" alt="Musify Android Home" loading="lazy" /><figcaption>Home &amp; Made for you</figcaption></figure>
     <figure class="reveal"><img src="images/phone-player.jpg" alt="Musify Android Now Playing" loading="lazy" /><figcaption>Now Playing</figcaption></figure>
@@ -204,12 +210,14 @@
     <figure class="reveal"><img src="images/phone-settings.jpg" alt="Musify Android settings" loading="lazy" /><figcaption>Sound effects &amp; Spotify import</figcaption></figure>
   </div>
   <p class="sub" style="text-align:center;margin-top:10px;font-size:14px" id="swipeHint">Swipe to see more →</p>
+  <div class="notes glass" data-notes="android" hidden></div>
 </section>
 
 <section class="wrap" id="windows">
   <div class="kicker">Windows</div>
   <h2 class="reveal">A desktop player made of glass.</h2>
   <p class="sub reveal">A Spotify-style layout with Windows 11 acrylic, a live lyrics panel, queue, equalizer and media keys.</p>
+  <div class="ver reveal" data-badge="windows"><span class="dot"></span><span>Checking the latest version…</span></div>
   <div class="gallery">
     <figure class="reveal"><img src="images/pc-lyrics.jpg" alt="Lyrics panel" /><figcaption>Lyrics that follow the song</figcaption></figure>
     <figure class="reveal"><img src="images/pc-artist.jpg" alt="Artist page" /><figcaption>Artist pages with Follow</figcaption></figure>
@@ -218,6 +226,7 @@
     <figure class="reveal"><img src="images/pc-album.jpg" alt="Album page" /><figcaption>Exact album track lists</figcaption></figure>
     <figure class="reveal"><img src="images/pc-search.jpg" alt="Search" /><figcaption>Search everything</figcaption></figure>
   </div>
+  <div class="notes glass" data-notes="windows" hidden></div>
 </section>
 
 <section class="wrap">
@@ -257,8 +266,8 @@
         <span class="tag">For this device</span>
         <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 1 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></div>
         <h3>Musify for Android</h3>
-        <p class="meta"><span>Version <i data-v="android">—</i></span><span>Size <i data-size="android">—</i></span><span>Android 10+</span></p>
-        <p>Download the APK and open it. Android asks once to allow the install. After that, updates install inside the app.</p>
+        <p class="meta"><span>Version <i data-v="android">—</i></span><span>Size <i data-size="android">—</i></span><span data-req="android">Android 8+</span></p>
+        <p>Download the APK and open it. Android asks once to allow the install. After that, Musify updates itself.</p>
         <a class="btn primary" id="dl-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">Download APK</a>
         <div class="count"><span data-count="android">—</span> downloads</div>
       </div>
@@ -266,7 +275,7 @@
         <span class="tag">For this device</span>
         <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg></div>
         <h3>Musify for Windows</h3>
-        <p class="meta"><span>Version <i data-v="windows">—</i></span><span>Size <i data-size="windows">—</i></span><span>Windows 10 &amp; 11</span></p>
+        <p class="meta"><span>Version <i data-v="windows">—</i></span><span>Size <i data-size="windows">—</i></span><span data-req="windows">Windows 10 &amp; 11</span></p>
         <p>Download the installer and run it. Musify adds itself to the Start menu and updates itself.</p>
         <a class="btn primary" id="dl-windows" href="https://github.com/Garuka-Perera/musify-releases/releases">Download installer</a>
         <div class="count"><span data-count="windows">—</span> downloads</div>
@@ -286,9 +295,11 @@
   <h2 class="reveal">Questions</h2>
   <details><summary>Is Musify free?</summary><p>Yes. Musify is free and has no ads.</p></details>
   <details><summary>Do I need an account?</summary><p>No. An account is optional. Create one (free) if you want your library on more than one phone or PC.</p></details>
-  <details><summary>How do updates work?</summary><p>Musify checks for new versions itself. On Android 1.6.7 and later, and on Windows, updates download and install from inside the app, and every download is checked before installing.</p></details>
+  <details><summary>How do updates work?</summary><p>Musify checks for new versions by itself. New versions download on Wi-Fi, are checked before installing, and install while you're not listening. On Android 12 and newer this happens without a tap; older Android asks you to tap Install once.</p></details>
+  <details><summary>Which phones and PCs can run Musify?</summary><p>Android <span data-req="android">8+</span> and Windows 10 and 11. Phones with little memory switch to Lite mode automatically.</p></details>
   <details><summary>Why does Android warn me when installing?</summary><p>Musify is installed directly rather than from the Play Store, so Android asks you to allow the install once. Only download Musify from this site or its official releases page.</p></details>
   <details><summary>Where does the music come from?</summary><p>Musify plays music from YouTube Music. Musify isn't affiliated with YouTube, Google or Spotify.</p></details>
+  <details><summary>Music stops on my VPN or tunnel. Why?</summary><p>YouTube sometimes refuses busy VPN or tunnel servers. Musify pauses, tells you once, and carries on by itself as soon as you switch to another server.</p></details>
 </section>
 
 <footer class="wrap">
@@ -299,86 +310,156 @@
 
 <div class="lightbox" id="lightbox"><img alt="" /></div>
 <script>
-  // Live download numbers and direct links from GitHub Releases (GitHub counts every download).
+  /*
+   * Everything about versions on this page comes live from GitHub, so publishing a release is all
+   * it takes to update the site:
+   *  - updates.json (the same file the apps check): latest versions, download links, notes.
+   *  - GitHub Releases: download counts, file sizes, release dates and "What's new".
+   *  - Optional screenshots: images in screenshots/android and screenshots/windows in the repo
+   *    replace the pictures here (sorted by file name; a file named hero.* is used at the top).
+   */
   {
     const REPO = "Garuka-Perera/musify-releases";
+    const FEED = `https://raw.githubusercontent.com/${REPO}/main/updates.json`;
+    const API = `https://api.github.com/repos/${REPO}`;
     const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n.toLocaleString());
     const size = (b) => (b >= 1048576 ? (b / 1048576).toFixed(0) + " MB" : Math.round(b / 1024) + " KB");
-    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const day = (d) => new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    const $$ = (q) => document.querySelectorAll(q);
+    const setText = (q, t) => $$(q).forEach((el) => (el.textContent = t));
+    const kindOf = (a) => (/\.apk$/i.test(a.name) ? "android" : /\.(exe|msi)$/i.test(a.name) ? "windows" : null);
+    const versionOf = (r) => (r.tag_name || r.name || "").replace(/^(android|windows)-?/i, "").replace(/^v/i, "");
+    const newer = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 4; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
     const countUp = (el, n) => {
+      if (el.dataset.shown == n) return; el.dataset.shown = n;
       const start = performance.now(), dur = 1200;
       const step = (t) => { const k = Math.min(1, (t - start) / dur); el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
       matchMedia("(prefers-reduced-motion: reduce)").matches ? (el.textContent = fmt(n)) : requestAnimationFrame(step);
     };
-    const kindOf = (a) => (/\.apk$/i.test(a.name) ? "android" : /\.(exe|msi)$/i.test(a.name) ? "windows" : null);
-    const versionOf = (r) => (r.tag_name || r.name || "").replace(/^(android|windows)-?/i, "").replace(/^v/i, "");
+
+    // Small cache, so returning visitors see numbers instantly and GitHub's 60-an-hour limit isn't hit.
+    const cache = {
+      get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
+      set(k, data) { try { localStorage.setItem(k, JSON.stringify({ at: Date.now(), data })); } catch {} },
+    };
+    async function live(key, url, maxAge, headers) {
+      const hit = cache.get(key);
+      if (hit && Date.now() - hit.at < maxAge) return hit.data;
+      try {
+        const r = await fetch(url, { headers, cache: "no-store" });
+        if (!r.ok) throw r.status;
+        const data = await r.json();
+        cache.set(key, data);
+        return data;
+      } catch { return hit ? hit.data : null; }
+    }
+
     // Recommend the right download for this device.
     const ua = navigator.userAgent;
     const device = /Android/i.test(ua) ? "android" : /Windows/i.test(ua) ? "windows" : null;
     if (device) document.getElementById("card-" + device).classList.add("recommended");
-    function show(releases) {
-      const totals = { android: 0, windows: 0 }, latest = {};
-      for (const r of releases) {
-        if (r.draft) continue;
-        for (const a of r.assets || []) {
-          const k = kindOf(a);
-          if (!k) continue;
-          totals[k] += a.download_count || 0;
-          if (!latest[k] && !r.prerelease) latest[k] = { asset: a, release: r };
-        }
+
+    // Release notes (### headings, - bullets, plain lines) as safe HTML.
+    function notesHtml(text) {
+      let html = "", list = false;
+      for (const raw of String(text || "").split(/\r?\n/)) {
+        const line = raw.trim();
+        if (!line || /^#{1,2}\s/.test(line)) { if (list && !line) { html += "</ul>"; list = false; } continue; }
+        if (/^#{3,}\s/.test(line)) { if (list) { html += "</ul>"; list = false; } html += `<h4>${esc(line.replace(/^#+\s*/, ""))}</h4>`; }
+        else if (/^[-*•]\s/.test(line)) { if (!list) { html += "<ul>"; list = true; } html += `<li>${esc(line.replace(/^[-*•]\s*/, "").replace(/\*\*/g, ""))}</li>`; }
+        else { if (list) { html += "</ul>"; list = false; } html += `<p>${esc(line.replace(/\*\*/g, ""))}</p>`; }
       }
-      const all = { ...totals, total: totals.android + totals.windows };
-      document.querySelectorAll("[data-count]").forEach((el) => countUp(el, all[el.dataset.count] || 0));
+      return list ? html + "</ul>" : html;
+    }
+
+    let feed = null, releases = null;
+    function render() {
+      const info = {};
       for (const k of ["android", "windows"]) {
-        const l = latest[k], btn = document.getElementById("dl-" + k), hero = document.getElementById("hero-" + k);
-        if (l) {
-          btn.href = hero.href = l.asset.browser_download_url;
-          document.querySelector(`[data-v="${k}"]`).textContent = versionOf(l.release);
-          document.querySelector(`[data-size="${k}"]`).textContent = size(l.asset.size);
-        } else if (k === "windows") {
-          btn.textContent = "Coming soon";
-          btn.classList.add("disabled");
-          document.querySelector('[data-v="windows"]').textContent = "coming soon";
+        const f = (feed && feed[k]) || {};
+        let match = null, total = 0;
+        for (const r of releases || []) {
+          if (r.draft) continue;
+          for (const a of r.assets || []) {
+            if (kindOf(a) !== k) continue;
+            total += a.download_count || 0;
+            if (!match && (f.url ? a.browser_download_url === f.url : !r.prerelease)) match = { r, a };
+          }
+        }
+        info[k] = {
+          version: f.version || (match && versionOf(match.r)) || "",
+          url: f.url || (match && match.a.browser_download_url) || "",
+          size: match && match.a.size, date: match && match.r.published_at,
+          body: (match && match.r.body) || f.notes || "", name: (match && match.r.name) || "",
+          requires: f.requires || f.minimum || "", total,
+        };
+      }
+      for (const k of ["android", "windows"]) {
+        const i = info[k], btn = document.getElementById("dl-" + k), hero = document.getElementById("hero-" + k);
+        const badge = document.querySelector(`[data-badge="${k}"] span:last-child`);
+        if (i.version && i.url) {
+          btn.href = hero.href = i.url;
+          btn.classList.remove("disabled");
+          setText(`[data-v="${k}"]`, i.version);
+          if (i.size) setText(`[data-size="${k}"]`, size(i.size));
+          if (i.requires) setText(`[data-req="${k}"]`, i.requires);
+          if (badge) badge.innerHTML = `Latest version <b>${esc(i.version)}</b>` + (i.date ? ` · released ${esc(day(i.date))}` : "");
+          const notes = document.querySelector(`[data-notes="${k}"]`);
+          const html = notesHtml(i.body);
+          if (notes && html) { notes.innerHTML = `<h3>What's new in ${esc(i.version)}</h3>` + html; notes.hidden = false; }
+        } else if (feed || releases) {
+          if (badge) badge.textContent = k === "windows" ? "Coming soon" : "See all releases on GitHub";
         }
       }
-      const newest = releases.find((r) => !r.draft && !r.prerelease && (r.assets || []).some(kindOf));
-      if (newest) {
-        const v = versionOf(newest);
-        document.getElementById("stat-version").textContent = v;
-        document.getElementById("hero-version").textContent = "Latest version " + v;
-        // What's new, from the release notes (headings and bullet points).
-        const lines = String(newest.body || "").split(/\r?\n/);
-        let html = "", inList = false;
-        for (const raw of lines) {
-          const line = raw.trim();
-          if (/^#{1,2}\s/.test(line)) continue; // the release title is already shown
-          if (/^#{3,}\s/.test(line)) { if (inList) { html += "</ul>"; inList = false; } html += `<h3>${esc(line.replace(/^#+\s*/, ""))}</h3>`; }
-          else if (/^[-*•]\s/.test(line)) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${esc(line.replace(/^[-*•]\s*/, ""))}</li>`; }
-        }
-        if (inList) html += "</ul>";
+      if (releases) {
+        const all = { android: info.android.total, windows: info.windows.total, total: info.android.total + info.windows.total };
+        $$("[data-count]").forEach((el) => countUp(el, all[el.dataset.count] || 0));
+      }
+      const top = [info.android, info.windows].filter((i) => i.version).sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
+      if (top) {
+        setText("#stat-version", top.version);
+        setText("#hero-version", "Latest version " + top.version);
+        const html = notesHtml(top.body);
         if (html) {
-          document.getElementById("news-title").textContent = newest.name || "Musify " + v;
-          document.getElementById("news-when").textContent = new Date(newest.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-          document.getElementById("news-body").innerHTML = html;
+          document.getElementById("news-title").textContent = top.name || "Musify " + top.version;
+          document.getElementById("news-when").textContent = top.date ? day(top.date) : "";
+          document.getElementById("news-body").innerHTML = html.replace(/<h4>/g, "<h3>").replace(/<\/h4>/g, "</h3>");
           document.getElementById("news").hidden = false;
         }
       }
     }
-    // GitHub allows 60 lookups an hour per visitor, so keep the answer for 10 minutes.
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem("musify-releases") || "null"); } catch {}
-    if (cached && Date.now() - cached.at < 600000) show(cached.data);
-    else
-      fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { Accept: "application/vnd.github+json" } })
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((data) => { show(data); try { localStorage.setItem("musify-releases", JSON.stringify({ at: Date.now(), data })); } catch {} })
-        .catch(() => { if (cached) show(cached.data); });
+
+    // Screenshots from the repo (optional): screenshots/android/*.jpg, screenshots/windows/*.jpg
+    const caption = (name) => { const t = name.replace(/\.[a-z]+$/i, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+    async function screenshots() {
+      for (const [k, box, top] of [["android", ".phones", ".showcase .phone img"], ["windows", ".gallery", ".showcase .pc img"]]) {
+        const list = await live("musify-shots-" + k, `${API}/contents/screenshots/${k}`, 3600000, { Accept: "application/vnd.github+json" });
+        if (!Array.isArray(list)) continue;
+        const imgs = list.filter((f) => f.type === "file" && /\.(jpe?g|png|webp)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        if (!imgs.length) continue;
+        const heroImg = imgs.find((f) => /^hero/i.test(f.name));
+        document.querySelector(top).src = (heroImg || imgs[0]).download_url;
+        const shown = imgs.filter((f) => f !== heroImg);
+        if (shown.length) document.querySelector(box).innerHTML = shown.map((f) => `<figure class="reveal in"><img src="${esc(f.download_url)}" alt="${esc(caption(f.name))}" loading="lazy" /><figcaption>${esc(caption(f.name))}</figcaption></figure>`).join("");
+        bindLightbox();
+      }
+    }
+
+    live("musify-feed", `${FEED}?t=${Math.floor(Date.now() / 60000)}`, 300000).then((d) => { feed = d; render(); });
+    live("musify-releases-v2", `${API}/releases?per_page=100`, 600000, { Accept: "application/vnd.github+json" }).then((d) => { releases = Array.isArray(d) ? d : null; render(); });
+    screenshots();
   }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   const box = document.getElementById("lightbox");
-  document.querySelectorAll(".gallery img, .split img, .phones img").forEach((img) =>
-    img.addEventListener("click", () => { box.querySelector("img").src = img.src; box.querySelector("img").alt = img.alt; box.classList.add("on"); }));
+  function bindLightbox() {
+    document.querySelectorAll(".gallery img, .split img, .phones img").forEach((img) => {
+      if (img.dataset.lb) return; img.dataset.lb = "1";
+      img.addEventListener("click", () => { box.querySelector("img").src = img.src; box.querySelector("img").alt = img.alt; box.classList.add("on"); });
+    });
+  }
+  bindLightbox();
   box.addEventListener("click", () => box.classList.remove("on"));
   addEventListener("keydown", (e) => e.key === "Escape" && box.classList.remove("on"));
 </script>
