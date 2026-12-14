@@ -133,6 +133,82 @@
     .dev { text-align: center; justify-items: center; }
     .showcase .phone { width: 34%; }
   }
+  /* GitHub pill in the nav */
+  .gh-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); font-weight: 700; font-size: 14px; transition: background .2s, transform .2s; }
+  .gh-pill:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
+  .gh-pill svg { width: 18px; height: 18px; } .gh-pill .star { color: #ffd33d; }
+  .nav-right { display: flex; gap: 10px; align-items: center; }
+  .menu-btn { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: none; color: #fff; font-size: 18px; cursor: pointer; }
+  .mobile-menu { display: none; margin-top: 8px; padding: 10px; border-radius: 22px; flex-direction: column; }
+  .mobile-menu a { padding: 12px 14px; border-radius: 14px; font-weight: 700; } .mobile-menu a:hover { background: rgba(255,255,255,.07); }
+  .mobile-menu.on { display: flex; }
+  /* Open source section */
+  .gh { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; margin-top: 36px; align-items: stretch; }
+  .gh-card { padding: 28px; border-radius: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .gh-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gh-act { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.04); transition: transform .2s, background .2s, border-color .2s; }
+  .gh-act:hover { transform: translateY(-3px); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); }
+  .gh-act svg { width: 24px; height: 24px; } .gh-act b { font-size: 30px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .gh-act span { color: var(--sub); font-weight: 700; font-size: 14px; }
+  .gh-act.star svg { color: #ffd33d; } .gh-act.fork svg { color: #6c5cff; } .gh-act.watch svg { color: var(--accent); }
+  .gh-act.star:hover { border-color: rgba(255,211,61,.6); box-shadow: 0 0 40px rgba(255,211,61,.12); }
+  .gh-hint { color: var(--sub); font-size: 14px; margin: 0; line-height: 1.5; }
+  .stargazers { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; }
+  .stargazers a { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,255,255,.15); transition: transform .2s, border-color .2s; }
+  .stargazers a:hover { transform: scale(1.15); border-color: #ffd33d; z-index: 1; }
+  .stargazers img { width: 100%; height: 100%; object-fit: cover; }
+  .stargazers .empty { color: var(--sub); font-size: 14px; }
+  .help-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .help { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.04); transition: transform .2s, background .2s; }
+  .help:hover { transform: translateY(-3px); background: rgba(255,255,255,.08); }
+  .help .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; }
+  .help.bug .ic { background: rgba(255,79,163,.16); color: #ff4fa3; } .help.idea .ic { background: rgba(108,92,255,.18); color: #a99fff; }
+  .help.share .ic { background: rgba(30,215,96,.14); color: var(--accent); } .help.discuss .ic { background: rgba(63,169,255,.16); color: #3fa9ff; }
+  .help h3 { margin: 0 0 4px; font-size: 16px; } .help p { margin: 0; color: var(--sub); font-size: 13.5px; line-height: 1.45; }
+  button.help { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  /* Release history */
+  .timeline { margin-top: 30px; position: relative; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), #6c5cff, transparent); }
+  .rel { position: relative; margin-bottom: 12px; padding: 0 20px; border-radius: 18px; }
+  .rel::before { content: ""; position: absolute; left: -25px; top: 24px; width: 12px; height: 12px; border-radius: 50%; background: #07080a; border: 2px solid var(--accent); }
+  .rel summary { font-size: 16px; padding: 4px 0; align-items: center; gap: 12px; }
+  .rel summary .t { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .rel .chip { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+  .rel .chip.android { background: rgba(61,220,132,.16); color: #3ddc84; } .rel .chip.windows { background: rgba(63,169,255,.16); color: #3fa9ff; }
+  .rel .chip.latest { background: var(--accent); color: #000; }
+  .rel .d { color: var(--sub); font-size: 13px; font-weight: 600; }
+  .rel .body { padding-bottom: 14px; } .rel .body ul { margin: 6px 0; padding-left: 20px; color: var(--sub); line-height: 1.6; }
+  .rel .body h4 { margin: 12px 0 4px; color: var(--accent); font-size: 14px; } .rel .body p { margin: 6px 0; font-size: 15px; }
+  .rel .files { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .rel .files a { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); }
+  .rel .files a:hover { background: rgba(255,255,255,.08); }
+  .more-rel { margin: 6px 0 0 0; }
+  /* Download extras */
+  .sum { margin-top: 12px; font-size: 12px; color: var(--sub); display: flex; gap: 8px; align-items: center; white-space: nowrap; min-width: 0; }
+  .sum code { font-family: ui-monospace, Consolas, monospace; background: rgba(255,255,255,.06); padding: 4px 8px; border-radius: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; max-width: 220px; }
+  .sum button, .copy { background: none; border: 1px solid var(--line); color: var(--sub); border-radius: 8px; padding: 4px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+  .sum button:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+  .qr-box { display: none; margin: 26px auto 0; max-width: 520px; padding: 20px; border-radius: 22px; gap: 20px; align-items: center; text-align: left; }
+  .qr-box.on { display: flex; }
+  .qr-box .qr { flex: none; width: 128px; height: 128px; background: #fff; border-radius: 14px; padding: 8px; }
+  .qr-box .qr svg, .qr-box .qr img { width: 100%; height: 100%; display: block; }
+  .qr-box h3 { margin: 0 0 6px; font-size: 18px; } .qr-box p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.5; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; text-align: left; }
+  .steps div { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .steps b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #000; font-size: 14px; margin-bottom: 8px; }
+  .steps h4 { margin: 0 0 4px; font-size: 15px; } .steps p { margin: 0; color: var(--sub); font-size: 13.5px; line-height: 1.45; }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; padding: 12px 20px; border-radius: 999px; background: rgba(20,20,26,.92); border: 1px solid var(--line); backdrop-filter: blur(20px); font-weight: 700; font-size: 14px; z-index: 60; transition: opacity .3s, transform .3s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .to-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; transform: translateY(10px); cursor: pointer; color: #fff; }
+  .to-top.on { opacity: 1; pointer-events: auto; transform: none; }
+  @media (max-width: 860px) {
+    .gh, .help-row, .steps { grid-template-columns: 1fr; }
+    .gh-pill .lbl { display: none; }
+    .menu-btn { display: grid; place-items: center; }
+    .nav-right > .btn.small { display: none; }
+    .brand { font-size: 18px; } nav .bar { padding: 8px 8px 8px 14px; }
+    .qr-box { display: none !important; }
+  }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
@@ -146,10 +222,27 @@
       <a href="#features">Features</a>
       <a href="#android">Android</a>
       <a href="#windows">Windows</a>
-      <a href="#developer">Developer</a>
+      <a href="#community">Community</a>
+      <a href="#history">Updates</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn primary small" href="#download">Download</a>
+    <div class="nav-right">
+      <a class="gh-pill" href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener" title="Star Musify on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="lbl">Star</span><span class="star">★</span><span data-gh="stars">—</span>
+      </a>
+      <a class="btn primary small" href="#download">Download</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu glass" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#android">Android</a>
+    <a href="#windows">Windows</a>
+    <a href="#community">Community &amp; GitHub</a>
+    <a href="#history">All updates</a>
+    <a href="#faq">FAQ</a>
+    <a href="#download" style="background:var(--accent);color:#000;text-align:center">Download Musify</a>
   </div>
 </nav>
 
@@ -256,6 +349,51 @@
   </div>
 </section>
 
+<section class="wrap" id="community">
+  <div class="kicker">Community</div>
+  <h2 class="reveal">Like Musify? Give it a star.</h2>
+  <p class="sub reveal">Musify is made by one person and shared for free. A star on GitHub costs nothing, helps more people find Musify, and tells me you want more updates.</p>
+  <div class="gh">
+    <div class="gh-card glass reveal">
+      <div class="gh-actions">
+        <a class="gh-act star" href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener" data-gh-go="star">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .41 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.33l-3.75 1.97a.75.75 0 0 1-1.09-.79l.72-4.18L.84 6.37a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg>
+          <b data-gh="stars">—</b><span>Star</span>
+        </a>
+        <a class="gh-act fork" href="https://github.com/Garuka-Perera/musify-releases/fork" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 5.37v.88A2.25 2.25 0 0 0 7.25 8.5h1.5A2.25 2.25 0 0 0 11 6.25v-.88a2.25 2.25 0 1 1 1.5 0v.88a3.75 3.75 0 0 1-3.75 3.75h-.5v1.63a2.25 2.25 0 1 1-1.5 0V10h-.5A3.75 3.75 0 0 1 3.5 6.25v-.88a2.25 2.25 0 1 1 1.5 0zM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0z"/></svg>
+          <b data-gh="forks">—</b><span>Fork</span>
+        </a>
+        <a class="gh-act watch" href="https://github.com/Garuka-Perera/musify-releases/subscription" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2c1.98 0 3.67 1 4.97 2.12A13.7 13.7 0 0 1 15.9 7.6c.1.25.1.53 0 .78a13.7 13.7 0 0 1-2.93 3.5C11.67 13 9.98 14 8 14s-3.67-1-4.97-2.12A13.7 13.7 0 0 1 .1 8.38a1 1 0 0 1 0-.78 13.7 13.7 0 0 1 2.93-3.48C4.33 3 6.02 2 8 2zm0 1.5c-1.5 0-2.86.77-3.98 1.73A12.2 12.2 0 0 0 1.62 8c.48.95 1.3 1.98 2.4 2.77C5.14 11.73 6.5 12.5 8 12.5s2.86-.77 3.98-1.73A12.2 12.2 0 0 0 14.38 8a12.2 12.2 0 0 0-2.4-2.77C10.86 4.27 9.5 3.5 8 3.5zM8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+          <b data-gh="watchers">—</b><span>Watch</span>
+        </a>
+      </div>
+      <p class="gh-hint">Stars, forks and watches happen on GitHub with your GitHub account (free). Tap <b>Star</b> at the top right of the page that opens, then come back here; the count updates by itself. <b>Watch → Custom → Releases</b> gets you an email for every new version.</p>
+      <div>
+        <div class="kicker" style="font-size:11px;margin-bottom:10px">Thank you, stargazers</div>
+        <div class="stargazers" id="stargazers"><span class="empty">Be the first to star Musify ★</span></div>
+      </div>
+    </div>
+    <div class="gh-card glass reveal">
+      <div class="help-row">
+        <a class="help bug" id="bugLink" href="https://github.com/Garuka-Perera/musify-releases/issues/new" target="_blank" rel="noopener">
+          <div class="ic">🐞</div><div><h3>Report a bug</h3><p>Something broke? Tell me what happened, and I'll fix it in the next update.</p></div>
+        </a>
+        <a class="help idea" id="ideaLink" href="https://github.com/Garuka-Perera/musify-releases/issues/new" target="_blank" rel="noopener">
+          <div class="ic">💡</div><div><h3>Suggest a feature</h3><p>Got an idea for Musify? Many features started as someone's suggestion.</p></div>
+        </a>
+        <a class="help discuss" href="https://github.com/Garuka-Perera/musify-releases/issues" target="_blank" rel="noopener">
+          <div class="ic">💬</div><div><h3>See what's planned</h3><p><span data-gh="issues">Open</span> open reports and ideas. Add a 👍 to the ones you want.</p></div>
+        </a>
+        <button class="help share" id="shareBtn" type="button">
+          <div class="ic">↗</div><div><h3>Share Musify</h3><p>Send Musify to a friend. Every share helps a small app grow.</p></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="wrap" id="download">
   <div class="download reveal">
     <div class="kicker">Get Musify</div>
@@ -270,6 +408,7 @@
         <p>Download the APK and open it. Android asks once to allow the install. After that, Musify updates itself.</p>
         <a class="btn primary" id="dl-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">Download APK</a>
         <div class="count"><span data-count="android">—</span> downloads</div>
+        <div class="sum" data-sum="android" hidden>SHA-256 <code></code><button type="button">Copy</button></div>
       </div>
       <div class="platform windows glass" id="card-windows">
         <span class="tag">For this device</span>
@@ -279,9 +418,19 @@
         <p>Download the installer and run it. Musify adds itself to the Start menu and updates itself.</p>
         <a class="btn primary" id="dl-windows" href="https://github.com/Garuka-Perera/musify-releases/releases">Download installer</a>
         <div class="count"><span data-count="windows">—</span> downloads</div>
+        <div class="sum" data-sum="windows" hidden>SHA-256 <code></code><button type="button">Copy</button></div>
       </div>
     </div>
-    <p class="all-versions">Looking for an older version? <a href="https://github.com/Garuka-Perera/musify-releases/releases">See all releases</a></p>
+    <div class="qr-box glass" id="qrBox">
+      <div class="qr" id="qr"></div>
+      <div><h3>On your PC? Scan for your phone.</h3><p>Point your phone's camera at this code to download Musify for Android straight to your phone.</p></div>
+    </div>
+    <div class="steps">
+      <div><b>1</b><h4>Download</h4><p>Tap Download APK. Your browser may ask if you want to keep the file: choose Download anyway.</p></div>
+      <div><b>2</b><h4>Allow &amp; scan</h4><p>Allow installs from your browser once. If Play Protect asks to scan the app, tap <b>Scan app</b>; it takes a few seconds.</p></div>
+      <div><b>3</b><h4>Done for good</h4><p>Open Musify. From now on it updates itself, so you never need to come back here.</p></div>
+    </div>
+    <p class="all-versions">Looking for an older version? <a href="#history">See every update</a> · <a href="https://github.com/Garuka-Perera/musify-releases/releases" target="_blank" rel="noopener">All releases on GitHub</a></p>
   </div>
   <div class="news glass reveal" id="news" hidden>
     <div class="kicker">What's new</div>
@@ -291,6 +440,14 @@
   </div>
 </section>
 
+<section class="wrap" id="history">
+  <div class="kicker">Every update</div>
+  <h2 class="reveal">Release history</h2>
+  <p class="sub reveal">Everything that changed in every version of Musify, straight from GitHub.</p>
+  <div class="timeline" id="timeline"><p class="sub" style="font-size:15px">Loading updates…</p></div>
+  <button class="btn ghost small more-rel" id="moreRel" type="button" hidden>Show older updates</button>
+</section>
+
 <section class="wrap" id="faq">
   <h2 class="reveal">Questions</h2>
   <details><summary>Is Musify free?</summary><p>Yes. Musify is free and has no ads.</p></details>
@@ -298,6 +455,10 @@
   <details><summary>How do updates work?</summary><p>Musify checks for new versions by itself. New versions download on Wi-Fi, are checked before installing, and install while you're not listening. On Android 12 and newer this happens without a tap; older Android asks you to tap Install once.</p></details>
   <details><summary>Which phones and PCs can run Musify?</summary><p>Android <span data-req="android">8+</span> and Windows 10 and 11. Phones with little memory switch to Lite mode automatically.</p></details>
   <details><summary>Why does Android warn me when installing?</summary><p>Musify is installed directly rather than from the Play Store, so Android asks you to allow the install once. Only download Musify from this site or its official releases page.</p></details>
+  <details><summary>Play Protect asks to "scan this app". Is that OK?</summary><p>Yes. Google hasn't seen each brand-new version yet, so it offers to check it. Tap <b>Scan app</b>: it takes a few seconds and then the install carries on. Please don't turn Play Protect off.</p></details>
+  <details><summary>How can I check my download is genuine?</summary><p>Each download card shows the file's SHA-256 fingerprint from GitHub. On Windows, run <code>Get-FileHash .\file -Algorithm SHA256</code> in PowerShell and compare: if they match, the file is exactly the official one.</p></details>
+  <details><summary>How do I report a bug or ask for a feature?</summary><p>Use <a href="#community" style="text-decoration:underline">Report a bug</a> or <a href="#community" style="text-decoration:underline">Suggest a feature</a> above. You'll need a free GitHub account. Your Musify version and device are filled in for you.</p></details>
+  <details><summary>Why star Musify on GitHub?</summary><p>Stars are how people on GitHub find and trust projects. More stars mean more people discover Musify, and they show me which work you'd like to see continue.</p></details>
   <details><summary>Where does the music come from?</summary><p>Musify plays music from YouTube Music. Musify isn't affiliated with YouTube, Google or Spotify.</p></details>
   <details><summary>Music stops on my VPN or tunnel. Why?</summary><p>YouTube sometimes refuses busy VPN or tunnel servers. Musify pauses, tells you once, and carries on by itself as soon as you switch to another server.</p></details>
 </section>
@@ -305,10 +466,16 @@
 <footer class="wrap">
   <div class="brand"><img src="images/logo.png" alt="" /> musify.</div>
   Made with ♥ in Sri Lanka by NIVIZLY · © 2026<br />
-  <a href="https://github.com/Garuka-Perera/musify-releases">Releases on GitHub</a>
+  <a href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener">★ Star</a> ·
+  <a href="#history">Updates</a> ·
+  <a href="https://github.com/Garuka-Perera/musify-releases/issues" target="_blank" rel="noopener">Report a problem</a>
 </footer>
 
 <div class="lightbox" id="lightbox"><img alt="" /></div>
+<div class="toast" id="toast"></div>
+<button class="to-top glass" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <script>
   /*
    * Everything about versions on this page comes live from GitHub, so publishing a release is all
@@ -343,9 +510,9 @@
       get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
       set(k, data) { try { localStorage.setItem(k, JSON.stringify({ at: Date.now(), data })); } catch {} },
     };
-    async function live(key, url, maxAge, headers) {
+    async function live(key, url, maxAge, headers, force) {
       const hit = cache.get(key);
-      if (hit && Date.now() - hit.at < maxAge) return hit.data;
+      if (!force && hit && Date.now() - hit.at < maxAge) return hit.data;
       try {
         const r = await fetch(url, { headers, cache: "no-store" });
         if (!r.ok) throw r.status;
@@ -391,6 +558,8 @@
           version: f.version || (match && versionOf(match.r)) || "",
           url: f.url || (match && match.a.browser_download_url) || "",
           size: match && match.a.size, date: match && match.r.published_at,
+          digest: (match && /^sha256:/i.test(match.a.digest || "") && match.a.digest.slice(7)) || f.sha256 || "",
+          releaseId: match && match.r.id,
           body: (match && match.r.body) || f.notes || "", name: (match && match.r.name) || "",
           requires: f.requires || f.minimum || "", total,
         };
@@ -408,6 +577,9 @@
           const notes = document.querySelector(`[data-notes="${k}"]`);
           const html = notesHtml(i.body);
           if (notes && html) { notes.innerHTML = `<h3>What's new in ${esc(i.version)}</h3>` + html; notes.hidden = false; }
+          const sum = document.querySelector(`[data-sum="${k}"]`);
+          if (sum && /^[0-9a-f]{64}$/i.test(i.digest)) { sum.querySelector("code").textContent = i.digest; sum.querySelector("code").title = i.digest; sum.dataset.value = i.digest; sum.hidden = false; }
+          if (k === "android") drawQr(i.url);
         } else if (feed || releases) {
           if (badge) badge.textContent = k === "windows" ? "Coming soon" : "See all releases on GitHub";
         }
@@ -428,7 +600,84 @@
           document.getElementById("news").hidden = false;
         }
       }
+      latest = info;
+      issueLinks();
+      timeline(info);
     }
+
+    // ---------- Release history ----------
+    let latest = null, showAll = false, releasesDone = false;
+    function timeline(info) {
+      const box = document.getElementById("timeline"), more = document.getElementById("moreRel");
+      if (!releases) { if (releasesDone) box.innerHTML = `<p class="sub" style="font-size:15px">Couldn't reach GitHub right now. <a href="https://github.com/${REPO}/releases" target="_blank" rel="noopener" style="text-decoration:underline">See all releases on GitHub</a>.</p>`; return; }
+      const list = releases.filter((r) => !r.draft).sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+      if (!list.length) { box.innerHTML = `<p class="sub" style="font-size:15px">No releases yet.</p>`; return; }
+      const latestIds = new Set([info.android.releaseId, info.windows.releaseId].filter(Boolean));
+      const shown = showAll ? list : list.slice(0, 8);
+      box.innerHTML = shown.map((r, n) => {
+        const kinds = new Set((r.assets || []).map(kindOf).filter(Boolean));
+        if (!kinds.size) { const t = (r.tag_name || "").toLowerCase(); if (t.startsWith("windows")) kinds.add("windows"); else if (t.startsWith("android")) kinds.add("android"); }
+        const chips = [...kinds].map((k) => `<span class="chip ${k}">${k === "android" ? "Android" : "Windows"}</span>`).join("") + (latestIds.has(r.id) ? `<span class="chip latest">Latest</span>` : "") + (r.prerelease ? `<span class="chip" style="background:rgba(255,255,255,.1)">Preview</span>` : "");
+        const files = (r.assets || []).filter((a) => kindOf(a)).map((a) => `<a href="${esc(a.browser_download_url)}">⬇ ${esc(a.name)} · ${size(a.size)}</a>`).join("");
+        const body = notesHtml(r.body) || `<p class="sub" style="font-size:14px">No notes for this version.</p>`;
+        return `<details class="rel glass"${n === 0 ? " open" : ""}><summary><span class="t"><b>${esc(r.name || r.tag_name)}</b>${chips}</span><span class="d">${r.published_at ? esc(day(r.published_at)) : ""}</span></summary><div class="body">${body}${files ? `<div class="files">${files}</div>` : ""}</div></details>`;
+      }).join("");
+      more.hidden = showAll || list.length <= 8;
+    }
+    document.getElementById("moreRel").addEventListener("click", () => { showAll = true; latest && timeline(latest); });
+
+    // ---------- GitHub: stars, forks, watchers, stargazers ----------
+    let lastRepo = 0;
+    async function github(force) {
+      lastRepo = Date.now();
+      const repo = await live("musify-repo", API, 600000, { Accept: "application/vnd.github+json" }, force);
+      if (!repo || typeof repo.stargazers_count !== "number") return;
+      const nums = { stars: repo.stargazers_count, forks: repo.forks_count, watchers: repo.subscribers_count ?? repo.watchers_count, issues: repo.open_issues_count };
+      $$("[data-gh]").forEach((el) => { const n = nums[el.dataset.gh]; if (typeof n === "number") el.textContent = fmt(n); });
+      if (repo.has_issues === false) $$("#bugLink, #ideaLink, .help.discuss").forEach((el) => (el.hidden = true));
+      if (!repo.stargazers_count) return;
+      const page = Math.max(1, Math.ceil(repo.stargazers_count / 100));
+      const fans = await live("musify-stargazers-" + repo.stargazers_count, `${API}/stargazers?per_page=100&page=${page}`, 3600000, { Accept: "application/vnd.github+json" });
+      if (!Array.isArray(fans) || !fans.length) return;
+      document.getElementById("stargazers").innerHTML = fans.slice(-30).reverse().map((u) =>
+        `<a href="${esc(u.html_url)}" target="_blank" rel="noopener" title="${esc(u.login)}"><img src="${esc(u.avatar_url)}${u.avatar_url.includes("?") ? "&" : "?"}s=80" alt="${esc(u.login)}" loading="lazy" /></a>`).join("");
+    }
+    // Coming back from GitHub after starring: refresh the numbers.
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - lastRepo > 15000) github(true); });
+
+    // ---------- Bug / feature links, prefilled with version and device ----------
+    function deviceName() {
+      const a = ua.match(/Android\s([\d.]+)[^;)]*;\s*([^;)]+)\)/);
+      if (a) return `Android ${a[1]} (${a[2].replace(/\s*Build.*$/, "").trim()})`;
+      if (/Windows NT 10/.test(ua)) return "Windows 10/11";
+      return navigator.platform || "";
+    }
+    function issueLinks() {
+      const v = latest ? (device && latest[device] && latest[device].version) || "" : "";
+      const bug = `**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to make it happen again**\n1. \n2. \n\n---\nMusify version: ${v || "(check Settings → About)"}\nPlatform: ${device === "windows" ? "Windows" : device === "android" ? "Android" : "Android / Windows"}\nDevice: ${deviceName()}\n`;
+      const idea = `**What would you like Musify to do?**\n\n\n**Why would it help you?**\n\n`;
+      document.getElementById("bugLink").href = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent("[Bug] ")}&body=${encodeURIComponent(bug)}`;
+      document.getElementById("ideaLink").href = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent("[Idea] ")}&body=${encodeURIComponent(idea)}`;
+    }
+    issueLinks();
+
+    // ---------- QR code for phones (shown on computers only) ----------
+    let qrUrl = "";
+    function drawQr(url) {
+      if (device === "android" || !url || url === qrUrl) return;
+      const go = () => {
+        if (typeof qrcode !== "function") return;
+        try {
+          const q = qrcode(0, "M"); q.addData(url); q.make();
+          document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+          document.getElementById("qrBox").classList.add("on");
+          qrUrl = url;
+        } catch {}
+      };
+      typeof qrcode === "function" ? go() : addEventListener("load", go, { once: true });
+    }
+
+    github(false);
 
     // Screenshots from the repo (optional): screenshots/android/*.jpg, screenshots/windows/*.jpg
     const caption = (name) => { const t = name.replace(/\.[a-z]+$/i, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -447,7 +696,7 @@
     }
 
     live("musify-feed", `${FEED}?t=${Math.floor(Date.now() / 60000)}`, 300000).then((d) => { feed = d; render(); });
-    live("musify-releases-v2", `${API}/releases?per_page=100`, 600000, { Accept: "application/vnd.github+json" }).then((d) => { releases = Array.isArray(d) ? d : null; render(); });
+    live("musify-releases-v2", `${API}/releases?per_page=100`, 600000, { Accept: "application/vnd.github+json" }).then((d) => { releases = Array.isArray(d) ? d : null; releasesDone = true; render(); });
     screenshots();
   }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
@@ -462,6 +711,24 @@
   bindLightbox();
   box.addEventListener("click", () => box.classList.remove("on"));
   addEventListener("keydown", (e) => e.key === "Escape" && box.classList.remove("on"));
+  // ---------- Small helpers: toast, copy, share, menu, back to top ----------
+  const toast = (t) => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2200); };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok; }
+  }
+  document.querySelectorAll(".sum button").forEach((b) => b.addEventListener("click", async () => { if (await copy(b.parentElement.dataset.value || "")) toast("Fingerprint copied"); }));
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const data = { title: "Musify", text: "Musify: free music for Android and Windows, no ads.", url: location.origin + location.pathname };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    if (await copy(data.url)) toast("Link copied: send it to a friend");
+  });
+  const menuBtn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", () => { const on = menu.classList.toggle("on"); menuBtn.setAttribute("aria-expanded", on); menuBtn.textContent = on ? "✕" : "☰"; });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.classList.remove("on"); menuBtn.textContent = "☰"; menuBtn.setAttribute("aria-expanded", false); }));
+  const toTop = document.getElementById("toTop");
+  addEventListener("scroll", () => toTop.classList.toggle("on", scrollY > 900), { passive: true });
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 </script>
 </body>
 </html>
