@@ -3,36 +3,42 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Musify — Your sound. Your space.</title>
-<meta name="description" content="Musify is a free music app for Android and Windows by NIVIZLY. No ads, synced lyrics, Wrapped, friends and charts, and one account across your phone and PC." />
-<meta property="og:title" content="Musify — Your sound. Your space." />
+<title>Tunvy — Your sound. Your space.</title>
+<meta name="description" content="Tunvy is a free music app for Android and Windows by NIVIZLY. No ads, synced lyrics, Wrapped, friends and charts, and one account across your phone and PC." />
+<meta property="og:title" content="Tunvy — Your sound. Your space." />
 <meta property="og:description" content="Free music for Android and Windows. No ads. Made in Sri Lanka by NIVIZLY." />
 <meta property="og:image" content="images/pc-home.jpg" />
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=2" />
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2" />
-<link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png?v=2" />
-<link rel="shortcut icon" href="favicon.ico?v=2" />
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2" />
-<meta name="theme-color" content="#0b0b10" />
+<link rel="icon" type="image/svg+xml" href="images/logo.svg?v=3" />
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=3" />
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=3" />
+<link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png?v=3" />
+<link rel="shortcut icon" href="favicon.ico?v=3" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#0d1407" />
 <style>
-  :root { --accent: #1ed760; --text: #fff; --sub: #b8b8c0; --line: rgba(255,255,255,.1); color-scheme: dark; }
+  :root { --accent: #b5f23d; --text: #f1f7e6; --sub: #b5bfa3; --line: rgba(255,255,255,.1); color-scheme: dark; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--text); background: #07080a; overflow-x: hidden; }
+  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--text); background: #080c05; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
   .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
   .bg i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(120px); opacity: .45; animation: drift 18s ease-in-out infinite alternate; }
-  .bg i:nth-child(1) { background: #1ed760; top: -25vmax; left: -15vmax; opacity: .28; }
-  .bg i:nth-child(2) { background: #6c5cff; top: 10vmax; right: -25vmax; animation-duration: 22s; }
-  .bg i:nth-child(3) { background: #ff4fa3; bottom: -30vmax; left: 20vmax; opacity: .3; animation-duration: 26s; }
+  .bg i:nth-child(1) { background: #b5f23d; top: -25vmax; left: -15vmax; opacity: .28; }
+  .bg i:nth-child(2) { background: #2f6b3a; top: 10vmax; right: -25vmax; animation-duration: 22s; }
+  .bg i:nth-child(3) { background: #9daa88; bottom: -30vmax; left: 20vmax; opacity: .3; animation-duration: 26s; }
   @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
   .wrap { width: min(1180px, 92vw); margin: 0 auto; }
+  h1, h2 { font-family: Unbounded, "Segoe UI", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+  .renamed { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 7px 14px; border-radius: 999px; background: rgba(181,242,61,.12); border: 1px solid rgba(181,242,61,.35); color: var(--accent); font-weight: 700; font-size: 14px; }
   .glass { background: rgba(255,255,255,.05); backdrop-filter: blur(24px) saturate(1.4); border: 1px solid var(--line); }
   nav { position: sticky; top: 14px; z-index: 10; margin-top: 14px; }
   nav .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 10px 18px; border-radius: 999px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; letter-spacing: -.5px; }
-  .brand img { width: 32px; height: 32px; border-radius: 9px; background: #f3f2fc; padding: 3px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: Unbounded, "Segoe UI", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.6px; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
   nav .links { display: flex; gap: 22px; color: var(--sub); font-weight: 600; font-size: 15px; }
   nav .links a:hover { color: #fff; }
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 800; font-size: 16px; transition: transform .2s, filter .2s, background .2s; }
@@ -50,7 +56,7 @@
   .notes ul { margin: 6px 0 0; padding-left: 20px; color: var(--sub); line-height: 1.6; } .notes p { color: var(--sub); margin: 6px 0 0; }
   .kicker { text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 800; color: var(--accent); }
   h1 { font-size: clamp(44px, 8vw, 96px); line-height: 1; letter-spacing: -3px; margin: 16px 0; font-weight: 900; }
-  h1 span { background: linear-gradient(90deg, #1ed760, #6c5cff 55%, #ff4fa3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 span { background: linear-gradient(90deg, #b5f23d, #d9f98f 55%, #9daa88); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { font-size: clamp(17px, 2vw, 21px); color: var(--sub); max-width: 720px; margin: 0 auto 30px; line-height: 1.55; }
   .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .note { color: var(--sub); font-size: 13px; margin-top: 14px; }
@@ -64,7 +70,7 @@
   .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 36px; }
   .feature { padding: 24px; border-radius: 20px; transition: transform .25s, background .25s; }
   .feature:hover { transform: translateY(-4px); background: rgba(255,255,255,.08); }
-  .feature .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(30,215,96,.14); color: var(--accent); font-size: 22px; margin-bottom: 14px; }
+  .feature .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(181,242,61,.14); color: var(--accent); font-size: 22px; margin-bottom: 14px; }
   .feature h3 { margin: 0 0 6px; font-size: 19px; }
   .feature p { margin: 0; color: var(--sub); line-height: 1.5; }
   .phones { display: flex; gap: 28px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 4px 30px; scrollbar-width: thin; }
@@ -85,7 +91,7 @@
   .dev { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding: 40px; border-radius: 28px; }
   .dev img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); padding: 5px; }
   .dev h2 { margin-top: 0; }
-  .download { text-align: center; padding: 60px 30px; border-radius: 30px; background: radial-gradient(circle at 15% 20%, rgba(30,215,96,.25), transparent 50%), radial-gradient(circle at 85% 80%, rgba(108,92,255,.3), transparent 50%), rgba(255,255,255,.04); }
+  .download { text-align: center; padding: 60px 30px; border-radius: 30px; background: radial-gradient(circle at 15% 20%, rgba(181,242,61,.25), transparent 50%), radial-gradient(circle at 85% 80%, rgba(108,92,255,.3), transparent 50%), rgba(255,255,255,.04); }
   .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 16px; margin-top: 30px; }
   .platform { padding: 26px; border-radius: 22px; text-align: left; }
   .platform h3 { margin: 6px 0; font-size: 22px; }
@@ -101,7 +107,7 @@
   .stat { padding: 22px 24px; border-radius: 22px; text-align: left; }
   .stat b { display: block; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.5px; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .stat span { color: var(--sub); font-weight: 600; font-size: 14px; }
-  .stat.hl b { background: linear-gradient(90deg, #1ed760, #6c5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat.hl b { background: linear-gradient(90deg, #b5f23d, #d9f98f); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .platform { position: relative; overflow: hidden; display: flex; flex-direction: column; }
   .platform .pic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 10px; }
   .platform .pic svg { width: 30px; height: 30px; }
@@ -110,7 +116,7 @@
   .platform .meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--sub); font-size: 13.5px; margin: 0 0 18px; }
   .platform .meta i { font-style: normal; color: #fff; font-weight: 700; }
   .platform .count { font-size: 13.5px; color: var(--sub); margin-top: 12px; }
-  .platform.recommended { border-color: rgba(30,215,96,.6); box-shadow: 0 0 0 1px rgba(30,215,96,.4), 0 20px 60px rgba(30,215,96,.12); }
+  .platform.recommended { border-color: rgba(181,242,61,.6); box-shadow: 0 0 0 1px rgba(181,242,61,.4), 0 20px 60px rgba(181,242,61,.12); }
   .platform .tag { position: absolute; top: 18px; right: 18px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--accent); color: #000; display: none; }
   .platform.recommended .tag { display: block; }
   .btn.disabled { opacity: .45; pointer-events: none; }
@@ -163,7 +169,7 @@
   .help:hover { transform: translateY(-3px); background: rgba(255,255,255,.08); }
   .help .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; }
   .help.bug .ic { background: rgba(255,79,163,.16); color: #ff4fa3; } .help.idea .ic { background: rgba(108,92,255,.18); color: #a99fff; }
-  .help.share .ic { background: rgba(30,215,96,.14); color: var(--accent); } .help.discuss .ic { background: rgba(63,169,255,.16); color: #3fa9ff; }
+  .help.share .ic { background: rgba(181,242,61,.14); color: var(--accent); } .help.discuss .ic { background: rgba(63,169,255,.16); color: #3fa9ff; }
   .help h3 { margin: 0 0 4px; font-size: 16px; } .help p { margin: 0; color: var(--sub); font-size: 13.5px; line-height: 1.45; }
   button.help { font: inherit; color: inherit; text-align: left; cursor: pointer; }
   /* Release history */
@@ -217,7 +223,7 @@
 
 <nav class="wrap">
   <div class="bar glass">
-    <a class="brand" href="#top"><img src="images/logo.png" alt="" /> musify.</a>
+    <a class="brand" href="#top"><img src="images/logo.svg" alt="" /> tunvy</a>
     <div class="links">
       <a href="#features">Features</a>
       <a href="#android">Android</a>
@@ -227,7 +233,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-right">
-      <a class="gh-pill" href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener" title="Star Musify on GitHub">
+      <a class="gh-pill" href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener" title="Star Tunvy on GitHub">
         <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span class="lbl">Star</span><span class="star">★</span><span data-gh="stars">—</span>
       </a>
@@ -242,14 +248,15 @@
     <a href="#community">Community &amp; GitHub</a>
     <a href="#history">All updates</a>
     <a href="#faq">FAQ</a>
-    <a href="#download" style="background:var(--accent);color:#000;text-align:center">Download Musify</a>
+    <a href="#download" style="background:var(--accent);color:#000;text-align:center">Download Tunvy</a>
   </div>
 </nav>
 
 <header class="hero wrap" id="top">
+  <div class="renamed">✨ Musify is now Tunvy. Same app, same library.</div>
   <div class="kicker">Free · No ads · Android &amp; Windows</div>
   <h1>Your sound.<br /><span>Your space.</span></h1>
-  <p class="lead">Musify is a music app that feels like you: millions of songs, synced lyrics, your own Wrapped, studio-style sound, and one account that keeps your library on your phone and your PC.</p>
+  <p class="lead">Tunvy is a music app that feels like you: millions of songs, synced lyrics, your own Wrapped, studio-style sound, and one account that keeps your library on your phone and your PC.</p>
   <div class="ctas">
     <a class="btn primary" id="hero-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 1 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
@@ -262,8 +269,8 @@
   </div>
   <p class="note">Made in Sri Lanka by NIVIZLY · <span id="hero-version">Free for Android and Windows</span></p>
   <div class="showcase reveal">
-    <div class="pc"><img src="images/pc-home.jpg" alt="Musify for Windows: Home with Daily Mixes, Wrapped and synced lyrics" /></div>
-    <div class="phone"><img src="images/phone-home.jpg" alt="Musify for Android: Home screen" /></div>
+    <div class="pc"><img src="images/pc-home.jpg" alt="Tunvy for Windows: Home with Daily Mixes, Wrapped and synced lyrics" /></div>
+    <div class="phone"><img src="images/phone-home.jpg" alt="Tunvy for Android: Home screen" /></div>
   </div>
   <div class="stats" id="stats">
     <div class="stat glass hl reveal"><b data-count="total">—</b><span>Total downloads</span></div>
@@ -296,11 +303,11 @@
   <p class="sub reveal">Liquid glass, covers that move to the bass, friends and messages, a home-screen widget, and updates that install by themselves.</p>
   <div class="ver reveal" data-badge="android"><span class="dot"></span><span>Checking the latest version…</span></div>
   <div class="phones">
-    <figure class="reveal"><img src="images/phone-home.jpg" alt="Musify Android Home" loading="lazy" /><figcaption>Home &amp; Made for you</figcaption></figure>
-    <figure class="reveal"><img src="images/phone-player.jpg" alt="Musify Android Now Playing" loading="lazy" /><figcaption>Now Playing</figcaption></figure>
-    <figure class="reveal"><img src="images/phone-wrapped.jpg" alt="Musify Wrapped on Android" loading="lazy" /><figcaption>Your Wrapped</figcaption></figure>
-    <figure class="reveal"><img src="images/phone-library.jpg" alt="Musify Android library" loading="lazy" /><figcaption>Library &amp; followed artists</figcaption></figure>
-    <figure class="reveal"><img src="images/phone-settings.jpg" alt="Musify Android settings" loading="lazy" /><figcaption>Sound effects &amp; Spotify import</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-home.jpg" alt="Tunvy Android Home" loading="lazy" /><figcaption>Home &amp; Made for you</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-player.jpg" alt="Tunvy Android Now Playing" loading="lazy" /><figcaption>Now Playing</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-wrapped.jpg" alt="Tunvy Wrapped on Android" loading="lazy" /><figcaption>Your Wrapped</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-library.jpg" alt="Tunvy Android library" loading="lazy" /><figcaption>Library &amp; followed artists</figcaption></figure>
+    <figure class="reveal"><img src="images/phone-settings.jpg" alt="Tunvy Android settings" loading="lazy" /><figcaption>Sound effects &amp; Spotify import</figcaption></figure>
   </div>
   <p class="sub" style="text-align:center;margin-top:10px;font-size:14px" id="swipeHint">Swipe to see more →</p>
   <div class="notes glass" data-notes="android" hidden></div>
@@ -327,32 +334,32 @@
     <div>
       <div class="kicker">Wrapped</div>
       <h2 class="reveal">Your year, told in stories.</h2>
-      <p class="sub reveal">Musify counts every song you really listen to. At any time of the year, open your Wrapped to see your top artists, your song of the year, when you listen most, and your listening personality.</p>
+      <p class="sub reveal">Tunvy counts every song you really listen to. At any time of the year, open your Wrapped to see your top artists, your song of the year, when you listen most, and your listening personality.</p>
       <ul class="check reveal">
         <li>Top songs and artists</li>
         <li>Minutes listened and your biggest month</li>
         <li>Save "Your Top Songs" as a playlist</li>
       </ul>
     </div>
-    <img class="reveal" src="images/pc-wrapped-2.jpg" alt="Musify Wrapped: your top artists" />
+    <img class="reveal" src="images/pc-wrapped-2.jpg" alt="Tunvy Wrapped: your top artists" />
   </div>
 </section>
 
 <section class="wrap" id="developer">
   <div class="dev glass reveal">
-    <img src="images/nivizly.jpg" alt="NIVIZLY, the developer of Musify" />
+    <img src="images/nivizly.jpg" alt="NIVIZLY, the developer of Tunvy" />
     <div>
       <div class="kicker">Meet the developer</div>
       <h2>NIVIZLY</h2>
-      <p class="sub">Hi, I'm NIVIZLY, a music lover and developer from Sri Lanka. I designed and built Musify because I wanted a music app that feels personal, plays fast, and respects the people who use it. No ads, no tracking: just music.</p>
+      <p class="sub">Hi, I'm NIVIZLY, a music lover and developer from Sri Lanka. I designed and built Tunvy because I wanted a music app that feels personal, plays fast, and respects the people who use it. No ads, no tracking: just music.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="community">
   <div class="kicker">Community</div>
-  <h2 class="reveal">Like Musify? Give it a star.</h2>
-  <p class="sub reveal">Musify is made by one person and shared for free. A star on GitHub costs nothing, helps more people find Musify, and tells me you want more updates.</p>
+  <h2 class="reveal">Like Tunvy? Give it a star.</h2>
+  <p class="sub reveal">Tunvy is made by one person and shared for free. A star on GitHub costs nothing, helps more people find Tunvy, and tells me you want more updates.</p>
   <div class="gh">
     <div class="gh-card glass reveal">
       <div class="gh-actions">
@@ -372,7 +379,7 @@
       <p class="gh-hint">Stars, forks and watches happen on GitHub with your GitHub account (free). Tap <b>Star</b> at the top right of the page that opens, then come back here; the count updates by itself. <b>Watch → Custom → Releases</b> gets you an email for every new version.</p>
       <div>
         <div class="kicker" style="font-size:11px;margin-bottom:10px">Thank you, stargazers</div>
-        <div class="stargazers" id="stargazers"><span class="empty">Be the first to star Musify ★</span></div>
+        <div class="stargazers" id="stargazers"><span class="empty">Be the first to star Tunvy ★</span></div>
       </div>
     </div>
     <div class="gh-card glass reveal">
@@ -381,13 +388,13 @@
           <div class="ic">🐞</div><div><h3>Report a bug</h3><p>Something broke? Tell me what happened, and I'll fix it in the next update.</p></div>
         </a>
         <a class="help idea" id="ideaLink" href="https://github.com/Garuka-Perera/musify-releases/issues/new" target="_blank" rel="noopener">
-          <div class="ic">💡</div><div><h3>Suggest a feature</h3><p>Got an idea for Musify? Many features started as someone's suggestion.</p></div>
+          <div class="ic">💡</div><div><h3>Suggest a feature</h3><p>Got an idea for Tunvy? Many features started as someone's suggestion.</p></div>
         </a>
         <a class="help discuss" href="https://github.com/Garuka-Perera/musify-releases/issues" target="_blank" rel="noopener">
           <div class="ic">💬</div><div><h3>See what's planned</h3><p><span data-gh="issues">Open</span> open reports and ideas. Add a 👍 to the ones you want.</p></div>
         </a>
         <button class="help share" id="shareBtn" type="button">
-          <div class="ic">↗</div><div><h3>Share Musify</h3><p>Send Musify to a friend. Every share helps a small app grow.</p></div>
+          <div class="ic">↗</div><div><h3>Share Tunvy</h3><p>Send Tunvy to a friend. Every share helps a small app grow.</p></div>
         </button>
       </div>
     </div>
@@ -396,16 +403,16 @@
 
 <section class="wrap" id="download">
   <div class="download reveal">
-    <div class="kicker">Get Musify</div>
+    <div class="kicker">Get Tunvy</div>
     <h2>Start listening for free.</h2>
-    <p class="sub" style="margin: 0 auto">Every download comes straight from Musify's official release page.</p>
+    <p class="sub" style="margin: 0 auto">Every download comes straight from Tunvy's official release page.</p>
     <div class="platforms">
       <div class="platform android glass" id="card-android">
         <span class="tag">For this device</span>
         <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 1 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></div>
-        <h3>Musify for Android</h3>
+        <h3>Tunvy for Android</h3>
         <p class="meta"><span>Version <i data-v="android">—</i></span><span>Size <i data-size="android">—</i></span><span data-req="android">Android 8+</span></p>
-        <p>Download the APK and open it. Android asks once to allow the install. After that, Musify updates itself.</p>
+        <p>Download the APK and open it. Android asks once to allow the install. After that, Tunvy updates itself.</p>
         <a class="btn primary" id="dl-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">Download APK</a>
         <div class="count"><span data-count="android">—</span> downloads</div>
         <div class="sum" data-sum="android" hidden>SHA-256 <code></code><button type="button">Copy</button></div>
@@ -413,9 +420,9 @@
       <div class="platform windows glass" id="card-windows">
         <span class="tag">For this device</span>
         <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg></div>
-        <h3>Musify for Windows</h3>
+        <h3>Tunvy for Windows</h3>
         <p class="meta"><span>Version <i data-v="windows">—</i></span><span>Size <i data-size="windows">—</i></span><span data-req="windows">Windows 10 &amp; 11</span></p>
-        <p>Download the installer and run it. Musify adds itself to the Start menu and updates itself.</p>
+        <p>Download the installer and run it. Tunvy adds itself to the Start menu and updates itself.</p>
         <a class="btn primary" id="dl-windows" href="https://github.com/Garuka-Perera/musify-releases/releases">Download installer</a>
         <div class="count"><span data-count="windows">—</span> downloads</div>
         <div class="sum" data-sum="windows" hidden>SHA-256 <code></code><button type="button">Copy</button></div>
@@ -423,12 +430,12 @@
     </div>
     <div class="qr-box glass" id="qrBox">
       <div class="qr" id="qr"></div>
-      <div><h3>On your PC? Scan for your phone.</h3><p>Point your phone's camera at this code to download Musify for Android straight to your phone.</p></div>
+      <div><h3>On your PC? Scan for your phone.</h3><p>Point your phone's camera at this code to download Tunvy for Android straight to your phone.</p></div>
     </div>
     <div class="steps">
       <div><b>1</b><h4>Download</h4><p>Tap Download APK. Your browser may ask if you want to keep the file: choose Download anyway.</p></div>
       <div><b>2</b><h4>Allow &amp; scan</h4><p>Allow installs from your browser once. If Play Protect asks to scan the app, tap <b>Scan app</b>; it takes a few seconds.</p></div>
-      <div><b>3</b><h4>Done for good</h4><p>Open Musify. From now on it updates itself, so you never need to come back here.</p></div>
+      <div><b>3</b><h4>Done for good</h4><p>Open Tunvy. From now on it updates itself, so you never need to come back here.</p></div>
     </div>
     <p class="all-versions">Looking for an older version? <a href="#history">See every update</a> · <a href="https://github.com/Garuka-Perera/musify-releases/releases" target="_blank" rel="noopener">All releases on GitHub</a></p>
   </div>
@@ -443,28 +450,29 @@
 <section class="wrap" id="history">
   <div class="kicker">Every update</div>
   <h2 class="reveal">Release history</h2>
-  <p class="sub reveal">Everything that changed in every version of Musify, straight from GitHub.</p>
+  <p class="sub reveal">Everything that changed in every version of Tunvy, straight from GitHub.</p>
   <div class="timeline" id="timeline"><p class="sub" style="font-size:15px">Loading updates…</p></div>
   <button class="btn ghost small more-rel" id="moreRel" type="button" hidden>Show older updates</button>
 </section>
 
 <section class="wrap" id="faq">
   <h2 class="reveal">Questions</h2>
-  <details><summary>Is Musify free?</summary><p>Yes. Musify is free and has no ads.</p></details>
+  <details><summary>Is Tunvy free?</summary><p>Yes. Tunvy is free and has no ads.</p></details>
   <details><summary>Do I need an account?</summary><p>No. An account is optional. Create one (free) if you want your library on more than one phone or PC.</p></details>
-  <details><summary>How do updates work?</summary><p>Musify checks for new versions by itself. New versions download on Wi-Fi, are checked before installing, and install while you're not listening. On Android 12 and newer this happens without a tap; older Android asks you to tap Install once.</p></details>
-  <details><summary>Which phones and PCs can run Musify?</summary><p>Android <span data-req="android">8+</span> and Windows 10 and 11. Phones with little memory switch to Lite mode automatically.</p></details>
-  <details><summary>Why does Android warn me when installing?</summary><p>Musify is installed directly rather than from the Play Store, so Android asks you to allow the install once. Only download Musify from this site or its official releases page.</p></details>
+  <details><summary>How do updates work?</summary><p>Tunvy checks for new versions by itself. New versions download on Wi-Fi, are checked before installing, and install while you're not listening. On Android 12 and newer this happens without a tap; older Android asks you to tap Install once.</p></details>
+  <details><summary>Which phones and PCs can run Tunvy?</summary><p>Android <span data-req="android">8+</span> and Windows 10 and 11. Phones with little memory switch to Lite mode automatically.</p></details>
+  <details><summary>What happened to Musify?</summary><p>Musify is now called <b>Tunvy</b> (say "TUNE-vee"). It's the same app by the same developer: your library, likes, playlists, friends and listening time all stay. On Android it updates by itself to Tunvy 1.8.3. The Windows app gets the new name in its next update.</p></details>
+  <details><summary>Why does Android warn me when installing?</summary><p>Tunvy is installed directly rather than from the Play Store, so Android asks you to allow the install once. Only download Tunvy from this site or its official releases page.</p></details>
   <details><summary>Play Protect asks to "scan this app". Is that OK?</summary><p>Yes. Google hasn't seen each brand-new version yet, so it offers to check it. Tap <b>Scan app</b>: it takes a few seconds and then the install carries on. Please don't turn Play Protect off.</p></details>
   <details><summary>How can I check my download is genuine?</summary><p>Each download card shows the file's SHA-256 fingerprint from GitHub. On Windows, run <code>Get-FileHash .\file -Algorithm SHA256</code> in PowerShell and compare: if they match, the file is exactly the official one.</p></details>
-  <details><summary>How do I report a bug or ask for a feature?</summary><p>Use <a href="#community" style="text-decoration:underline">Report a bug</a> or <a href="#community" style="text-decoration:underline">Suggest a feature</a> above. You'll need a free GitHub account. Your Musify version and device are filled in for you.</p></details>
-  <details><summary>Why star Musify on GitHub?</summary><p>Stars are how people on GitHub find and trust projects. More stars mean more people discover Musify, and they show me which work you'd like to see continue.</p></details>
-  <details><summary>Where does the music come from?</summary><p>Musify plays music from YouTube Music. Musify isn't affiliated with YouTube, Google or Spotify.</p></details>
-  <details><summary>Music stops on my VPN or tunnel. Why?</summary><p>YouTube sometimes refuses busy VPN or tunnel servers. Musify pauses, tells you once, and carries on by itself as soon as you switch to another server.</p></details>
+  <details><summary>How do I report a bug or ask for a feature?</summary><p>Use <a href="#community" style="text-decoration:underline">Report a bug</a> or <a href="#community" style="text-decoration:underline">Suggest a feature</a> above. You'll need a free GitHub account. Your Tunvy version and device are filled in for you.</p></details>
+  <details><summary>Why star Tunvy on GitHub?</summary><p>Stars are how people on GitHub find and trust projects. More stars mean more people discover Tunvy, and they show me which work you'd like to see continue.</p></details>
+  <details><summary>Where does the music come from?</summary><p>Tunvy plays music from YouTube Music. Tunvy isn't affiliated with YouTube, Google or Spotify.</p></details>
+  <details><summary>Music stops on my VPN or tunnel. Why?</summary><p>YouTube sometimes refuses busy VPN or tunnel servers. Tunvy pauses, tells you once, and carries on by itself as soon as you switch to another server.</p></details>
 </section>
 
 <footer class="wrap">
-  <div class="brand"><img src="images/logo.png" alt="" /> musify.</div>
+  <div class="brand"><img src="images/logo.svg" alt="" /> tunvy</div>
   Made with ♥ in Sri Lanka by NIVIZLY · © 2026<br />
   <a href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener">GitHub</a> ·
   <a href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener">★ Star</a> ·
@@ -594,7 +602,7 @@
         setText("#hero-version", "Latest version " + top.version);
         const html = notesHtml(top.body);
         if (html) {
-          document.getElementById("news-title").textContent = top.name || "Musify " + top.version;
+          document.getElementById("news-title").textContent = top.name || "Tunvy " + top.version;
           document.getElementById("news-when").textContent = top.date ? day(top.date) : "";
           document.getElementById("news-body").innerHTML = html.replace(/<h4>/g, "<h3>").replace(/<\/h4>/g, "</h3>");
           document.getElementById("news").hidden = false;
@@ -654,8 +662,8 @@
     }
     function issueLinks() {
       const v = latest ? (device && latest[device] && latest[device].version) || "" : "";
-      const bug = `**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to make it happen again**\n1. \n2. \n\n---\nMusify version: ${v || "(check Settings → About)"}\nPlatform: ${device === "windows" ? "Windows" : device === "android" ? "Android" : "Android / Windows"}\nDevice: ${deviceName()}\n`;
-      const idea = `**What would you like Musify to do?**\n\n\n**Why would it help you?**\n\n`;
+      const bug = `**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to make it happen again**\n1. \n2. \n\n---\nTunvy version: ${v || "(check Settings → About)"}\nPlatform: ${device === "windows" ? "Windows" : device === "android" ? "Android" : "Android / Windows"}\nDevice: ${deviceName()}\n`;
+      const idea = `**What would you like Tunvy to do?**\n\n\n**Why would it help you?**\n\n`;
       document.getElementById("bugLink").href = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent("[Bug] ")}&body=${encodeURIComponent(bug)}`;
       document.getElementById("ideaLink").href = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent("[Idea] ")}&body=${encodeURIComponent(idea)}`;
     }
@@ -719,7 +727,7 @@
   }
   document.querySelectorAll(".sum button").forEach((b) => b.addEventListener("click", async () => { if (await copy(b.parentElement.dataset.value || "")) toast("Fingerprint copied"); }));
   document.getElementById("shareBtn").addEventListener("click", async () => {
-    const data = { title: "Musify", text: "Musify: free music for Android and Windows, no ads.", url: location.origin + location.pathname };
+    const data = { title: "Tunvy", text: "Tunvy: free music for Android and Windows, no ads.", url: location.origin + location.pathname };
     if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     if (await copy(data.url)) toast("Link copied: send it to a friend");
   });
