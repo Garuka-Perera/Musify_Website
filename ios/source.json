@@ -1,0 +1,47 @@
+{
+  "name": "Tunvy",
+  "identifier": "com.garukaperera.tunvy.source",
+  "subtitle": "Free music by NIVIZLY",
+  "description": "The official source for Tunvy on iPhone. Add it to SideStore and Tunvy updates itself.",
+  "iconURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/icon-512.png",
+  "headerURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/phone-home.jpg",
+  "tintColor": "B5F23D",
+  "featuredApps": [
+    "com.garukaperera.musify"
+  ],
+  "apps": [
+    {
+      "name": "Tunvy",
+      "bundleIdentifier": "com.garukaperera.musify",
+      "developerName": "NIVIZLY",
+      "subtitle": "Your sound. Your space.",
+      "localizedDescription": "Tunvy for iPhone: millions of songs that start the moment you tap, synced lyrics with karaoke and translation, a 10-band equalizer with bass boost and reverb, offline downloads, Jams with friends, Ranks, Wrapped, and one Tunvy account shared with Android and Windows.",
+      "iconURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/icon-512.png",
+      "tintColor": "B5F23D",
+      "category": "entertainment",
+      "screenshots": [
+        "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/phone-player.jpg",
+        "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/phone-home.jpg",
+        "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/phone-library.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "55",
+          "date": "2026-12-16T21:30:00+05:30",
+          "localizedDescription": "The first Tunvy for iPhone: instant streaming, Apple Music-style player with Liquid Glass, synced lyrics with karaoke, EQ and bass boost, a cover that moves with the bass, offline downloads, Jams, Ranks, Wrapped, Spotify and YouTube Music playlist import.",
+          "downloadURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/ios/Tunvy-iOS-1.0.0.ipa",
+          "size": 1535607,
+          "minOSVersion": "18.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "Pick a profile picture for your Tunvy account."
+        }
+      }
+    }
+  ],
+  "news": []
+}

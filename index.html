@@ -6,7 +6,7 @@
 <title>Tunvy — Your sound. Your space.</title>
 <meta name="description" content="Tunvy is a free music app for Android and Windows by NIVIZLY. No ads, synced lyrics, Wrapped, friends and charts, and one account across your phone and PC." />
 <meta property="og:title" content="Tunvy — Your sound. Your space." />
-<meta property="og:description" content="Free music for Android and Windows. No ads. Made in Sri Lanka by NIVIZLY." />
+<meta property="og:description" content="Free music for Android, iPhone and Windows. No ads. Made in Sri Lanka by NIVIZLY." />
 <meta property="og:image" content="images/pc-home.jpg" />
 <link rel="icon" type="image/svg+xml" href="images/logo.svg?v=3" />
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=3" />
@@ -92,7 +92,7 @@
   .dev img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); padding: 5px; }
   .dev h2 { margin-top: 0; }
   .download { text-align: center; padding: 60px 30px; border-radius: 30px; background: radial-gradient(circle at 15% 20%, rgba(181,242,61,.25), transparent 50%), radial-gradient(circle at 85% 80%, rgba(108,92,255,.3), transparent 50%), rgba(255,255,255,.04); }
-  .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 16px; margin-top: 30px; }
+  .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 330px)); justify-content: center; gap: 16px; margin-top: 30px; }
   .platform { padding: 26px; border-radius: 22px; text-align: left; }
   .platform h3 { margin: 6px 0; font-size: 22px; }
   .platform p { color: var(--sub); margin: 0 0 18px; }
@@ -112,6 +112,12 @@
   .platform .pic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 10px; }
   .platform .pic svg { width: 30px; height: 30px; }
   .platform.android .pic { background: rgba(61,220,132,.16); color: #3ddc84; }
+  .platform.ios .pic { background: rgba(255,255,255,.12); color: #fff; }
+  .ios-steps { margin-top: 12px; text-align: left; font-size: 14px; }
+  .ios-steps summary { cursor: pointer; opacity: .8; }
+  .ios-steps ol { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; }
+  .ios-steps code { font-size: 11px; word-break: break-all; }
+  @media (max-width: 1100px) { .platforms { grid-template-columns: repeat(2, minmax(0, 340px)); } }
   .platform.windows .pic { background: rgba(63,169,255,.16); color: #3fa9ff; }
   .platform .meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--sub); font-size: 13.5px; margin: 0 0 18px; }
   .platform .meta i { font-style: normal; color: #fff; font-weight: 700; }
@@ -254,13 +260,17 @@
 
 <header class="hero wrap" id="top">
   <div class="renamed">✨ Musify is now Tunvy. Same app, same library.</div>
-  <div class="kicker">Free · No ads · Android &amp; Windows</div>
+  <div class="kicker">Free · No ads · Android, iPhone &amp; Windows</div>
   <h1>Your sound.<br /><span>Your space.</span></h1>
   <p class="lead">Tunvy is a music app that feels like you: millions of songs, synced lyrics, your own Wrapped, studio-style sound, and one account that keeps your library on your phone and your PC.</p>
   <div class="ctas">
     <a class="btn primary" id="hero-android" href="https://github.com/Garuka-Perera/musify-releases/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 1 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
       Download for Android
+    </a>
+    <a class="btn ghost" id="hero-ios" href="#card-ios">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+      Download for iPhone
     </a>
     <a class="btn ghost" id="hero-windows" href="https://github.com/Garuka-Perera/musify-releases/releases">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg>
@@ -417,6 +427,22 @@
         <div class="count"><span data-count="android">—</span> downloads</div>
         <div class="sum" data-sum="android" hidden>SHA-256 <code></code><button type="button">Copy</button></div>
       </div>
+      <div class="platform ios glass" id="card-ios">
+        <span class="tag">For this device</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg></div>
+        <h3>Tunvy for iPhone</h3>
+        <p class="meta"><span>Version <i data-v="ios">1.0.0</i></span><span>Size <i data-size="ios">1.5 MB</i></span><span data-req="ios">iOS 18+ · with SideStore</span></p>
+        <p>Install with SideStore (free, uses your own Apple ID). Add Tunvy's source once and every new version installs from there.</p>
+        <a class="btn primary" id="dl-ios" href="ios/Tunvy-iOS-1.0.0.ipa" download>Download IPA</a>
+        <a class="btn ghost small" id="src-ios" href="sidestore://source?url=https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/ios/source.json" style="margin-top:10px">Add to SideStore</a>
+        <div class="sum" data-sum="ios" data-value="f62bca585592c88e3150f6fdc759c4adb811fcf2642c3aeb077c1293d302172d">SHA-256 <code title="f62bca585592c88e3150f6fdc759c4adb811fcf2642c3aeb077c1293d302172d">f62bca585592c88e3150f6fdc759c4adb811fcf2642c3aeb077c1293d302172d</code><button type="button">Copy</button></div>
+        <details class="ios-steps"><summary>How to install on iPhone</summary><ol>
+          <li>Install <a href="https://sidestore.io" target="_blank" rel="noopener">SideStore</a> on your iPhone (one time, follow its guide).</li>
+          <li>Tap <b>Add to SideStore</b> above, or in SideStore go to Sources → + and paste <code>https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/ios/source.json</code>.</li>
+          <li>Install Tunvy from the source. Or download the IPA and open it with SideStore.</li>
+          <li>SideStore refreshes the app every 7 days and installs new Tunvy versions from the source.</li>
+        </ol></details>
+      </div>
       <div class="platform windows glass" id="card-windows">
         <span class="tag">For this device</span>
         <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg></div>
@@ -459,6 +485,7 @@
   <h2 class="reveal">Questions</h2>
   <details><summary>Is Tunvy free?</summary><p>Yes. Tunvy is free and has no ads.</p></details>
   <details><summary>Do I need an account?</summary><p>No. An account is optional. Create one (free) if you want your library on more than one phone or PC.</p></details>
+  <details><summary>How do I get Tunvy on iPhone?</summary><p>Tunvy for iPhone isn't on the App Store, so it's installed with SideStore, a free tool that signs apps with your own Apple ID. Install SideStore, add Tunvy's source (the "Add to SideStore" button above), and install Tunvy. Tunvy shows an Update card when a new version is out, and SideStore installs it. iOS 18 or newer is needed.</p></details>
   <details><summary>How do updates work?</summary><p>Tunvy checks for new versions by itself. New versions download on Wi-Fi, are checked before installing, and install while you're not listening. On Android 12 and newer this happens without a tap; older Android asks you to tap Install once.</p></details>
   <details><summary>Which phones and PCs can run Tunvy?</summary><p>Android <span data-req="android">8+</span> and Windows 10 and 11. Phones with little memory switch to Lite mode automatically.</p></details>
   <details><summary>What happened to Musify?</summary><p>Musify is now called <b>Tunvy</b> (say "TUNE-vee"). It's the same app by the same developer: your library, likes, playlists, friends and listening time all stay. On Android it updates by itself to Tunvy 1.8.3. The Windows app gets the new name in its next update.</p></details>
@@ -532,7 +559,7 @@
 
     // Recommend the right download for this device.
     const ua = navigator.userAgent;
-    const device = /Android/i.test(ua) ? "android" : /Windows/i.test(ua) ? "windows" : null;
+    const device = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "ios" : /Windows/i.test(ua) ? "windows" : null;
     if (device) document.getElementById("card-" + device).classList.add("recommended");
 
     // Release notes (### headings, - bullets, plain lines) as safe HTML.
@@ -607,6 +634,16 @@
           document.getElementById("news-body").innerHTML = html.replace(/<h4>/g, "<h3>").replace(/<\/h4>/g, "</h3>");
           document.getElementById("news").hidden = false;
         }
+      }
+      const io = feed && feed.ios;
+      if (io && io.version && io.url) {
+        const ib = document.getElementById("dl-ios");
+        ib.href = io.page || io.url;
+        setText('[data-v="ios"]', io.version);
+        if (io.size) setText('[data-size="ios"]', size(io.size));
+        if (io.requires) setText('[data-req="ios"]', io.requires);
+        const s = document.querySelector('[data-sum="ios"]');
+        if (s && /^[0-9a-f]{64}$/i.test(io.sha256 || "")) { s.querySelector("code").textContent = io.sha256; s.querySelector("code").title = io.sha256; s.dataset.value = io.sha256; }
       }
       latest = info;
       issueLinks();
