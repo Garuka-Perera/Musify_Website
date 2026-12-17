@@ -1,0 +1,13 @@
+{
+  "name": "Tunvy",
+  "short_name": "Tunvy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080c05",
+  "theme_color": "#0d1407",
+  "icons": [
+    { "src": "../images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../images/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

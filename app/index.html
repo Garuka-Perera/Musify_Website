@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Tunvy · Web</title>
+<meta name="description" content="Tunvy on the web: your music, library, friends and Charts in any browser." />
+<meta name="theme-color" content="#0d1407" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800&display=swap" />
+<link rel="stylesheet" href="app.css?v=1" />
+<script type="module" src="js/main.js?v=1"></script>
+</head>
+<body>
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-mark"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="splash-word">tunvy</div>
+</div>
+<div id="app" class="app" hidden>
+  <aside class="side" aria-label="Main">
+    <a class="brand" href="#/home" aria-label="Tunvy home"><img src="../images/logo.svg" alt="" /><span>tunvy</span></a>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-label">Your playlists</div>
+    <div class="side-lists" id="sideLists"></div>
+    <button class="me-chip" id="meChip" type="button"></button>
+  </aside>
+  <main class="main" id="main">
+    <div class="view" id="view"></div>
+  </main>
+  <aside class="np-panel" id="npPanel" aria-label="Now playing"></aside>
+  <footer class="bar" id="bar" aria-label="Player"></footer>
+  <div class="mini" id="mini" aria-label="Now playing" hidden></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="pip-slot" id="pipSlot" data-radius="20" aria-hidden="true"></div>
+</div>
+<section class="np" id="np" aria-label="Now playing" hidden></section>
+<div class="ytdock away" id="ytdock" aria-label="YouTube player"><div id="ytplayer"></div></div>
+<div class="sheet-wrap" id="sheet" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;color:#f1f7e6;font-family:sans-serif">Tunvy needs JavaScript turned on.</p></noscript>
+</body>
+</html>
