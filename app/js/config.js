@@ -9,6 +9,6 @@ export const FIREBASE = {
 export const GOOGLE_CLIENT_ID = "22834535966-mt5qr8l1daojh4bltu6lslh6o11at91c.apps.googleusercontent.com";
 // YouTube Data API v3 key for search. Restrict it to your site's address in Google Cloud.
 // Leave empty and the app still plays your library; search shows how to switch it on.
-export const YOUTUBE_API_KEY = "";
+export const YOUTUBE_API_KEY = "AIzaSyCNkME17J0k4OIQu2SVwGldmnzztO3JjeI";
 export const REGION = "LK";
 export const VERSION = "1.0.0";
