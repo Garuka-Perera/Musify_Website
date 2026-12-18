@@ -4,6 +4,7 @@ import { library, profile, signedIn, signOut, updateProfile, sync, uid, events a
 import * as S from "./social.js";
 import * as player from "./player.js";
 import { VERSION } from "./config.js";
+import { LANGS } from "./yt.js";
 import { icon, coverEl, avatarEl, toast, openSheet, confirmSheet, menu } from "./ui.js";
 import { go, settings, setSetting, firstArtist } from "./actions.js";
 import { authSheet, emptyState, section } from "./views.js";
@@ -224,6 +225,32 @@ export function settingsView(el) {
       toggleRow("Show me on Charts", "Turn off to keep your minutes private.", !S.hidden(), (v) => S.setHidden(!v)),
       row("Sign out", "Your library stays in this browser.", h("button.btn.ghost.small", { type: "button", onclick: () => confirmSheet("Sign out?", "You can sign back in any time.", "Sign out", () => { signOut(); toast("Signed out"); go("home"); }), text: "Sign out" }))));
   }
+  el.append(h("div.group-label", { text: "Suggestions & notifications" }));
+  const langBox = h("div.chips");
+  const drawLangs = () => {
+    clear(langBox);
+    for (const l of LANGS) {
+      const on = (settings().languages || []).includes(l.key);
+      langBox.append(h("button.chip", { type: "button", class: on ? "on" : null, "aria-pressed": String(on), text: l.label, onclick: () => {
+        const cur = settings().languages || [];
+        const next = on ? cur.filter((k) => k !== l.key) : [...cur, l.key];
+        if (next.length) setSetting("languages", next);
+        drawLangs();
+      } }));
+    }
+  };
+  drawLangs();
+  const canNotify = "Notification" in window;
+  el.append(h("div.group", null,
+    h("div.set-row", { style: { flexDirection: "column", alignItems: "stretch" } }, h("div.t", null, h("b", { text: "Song languages" }), h("span", { text: "Home shows what's on top right now in each language you pick." })), langBox),
+    canNotify ? toggleRow("Message notifications", "A notification when a friend messages you while Tunvy is open in a tab, even in the background.", settings().messageAlerts && Notification.permission === "granted", async (v) => {
+      if (!v) return setSetting("messageAlerts", false);
+      const p = await Notification.requestPermission().catch(() => "denied");
+      setSetting("messageAlerts", p === "granted");
+      if (p !== "granted") { toast("Your browser blocked notifications. Allow them for this site in the browser's settings."); go("settings"); }
+      else toast("You'll be notified of new messages");
+    }) : row("Message notifications", "This browser can't show notifications.", null)));
+
   el.append(h("div.group-label", { text: "Look" }));
   const sw = h("div.swatches", null, ACCENTS.map((c) => h("button.swatch", { type: "button", "aria-label": "Colour " + c, class: settings().accent.toUpperCase() === c ? "on" : null, style: { background: c }, onclick: () => { setSetting("accent", c); [...sw.children].forEach((x) => x.classList.toggle("on", x.style.background === toRgb(c))); } })));
   el.append(h("div.group", null, h("div.set-row", { style: { flexDirection: "column", alignItems: "stretch" } }, h("div.t", null, h("b", { text: "Accent colour" }), h("span", { text: "Buttons, highlights and the progress bar." })), sw),

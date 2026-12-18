@@ -387,9 +387,31 @@ function startJobs() {
       let waited = 0; while (waited < S.doorbellEvery()) { await new Promise((r) => setTimeout(r, 500)); waited += 500; }
     }
   })();
-  S.bus.on("ring", ({ from }) => { if (!location.hash.startsWith("#/chat/" + from) && !location.hash.startsWith("#/social/messages")) toast("New message"); });
+  S.bus.on("ring", ({ from }) => {
+    const looking = !document.hidden && (location.hash.startsWith("#/chat/" + from) || location.hash.startsWith("#/social/messages"));
+    if (looking) return;
+    if (!document.hidden) toast("New message");
+    notifyMessage(from);
+  });
 }
 const publishCard = { lastPlaying: null, lastUrl: null };
+
+// Browser notification for a new private message (1.8.7), when allowed in Settings.
+let lastNotified = 0;
+async function notifyMessage(from) {
+  if (!("Notification" in window) || Notification.permission !== "granted" || !settings().messageAlerts) return;
+  if (Date.now() - lastNotified < 3000) return;
+  lastNotified = Date.now();
+  let title = "New message", body = "A friend messaged you on Tunvy.";
+  try {
+    const c = (await S.conversations()).find((x) => x.other === from);
+    if (c && c.lastFrom !== cloud.uid()) { title = c.otherName || title; body = String(c.lastText || body).slice(0, 140); }
+  } catch {}
+  try {
+    const n = new Notification(title, { body, icon: "../images/icon-512.png", tag: "tunvy-dm-" + from });
+    n.onclick = () => { window.focus(); go("chat/" + from); n.close(); };
+  } catch {}
+}
 
 // Autoplay: songs by the same artist from your library, then your likes, then trending.
 async function more(last) {

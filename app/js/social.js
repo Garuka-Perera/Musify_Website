@@ -153,7 +153,8 @@ export async function checkInbox() {
   if (status !== 200) return;
   const f = fields(data), at = Number(f.at) || 0;
   const seen = store.get("inboxSeen", 0);
-  if (at > lastRing) { if (lastRing) activeUntil = Date.now() + 10 * 60_000; lastRing = at; bus.emit("ring", { at, from: f.from }); }
+  // The first check only notes where things stand; a ring is a message that arrives after that.
+  if (at > lastRing) { const first = !lastRing; if (!first) activeUntil = Date.now() + 10 * 60_000; lastRing = at; if (!first) bus.emit("ring", { at, from: f.from }); }
   if (at > seen) { bus.emit("unread", true); }
 }
 export const markRead = () => { store.set("inboxSeen", lastRing || Date.now()); bus.emit("unread", false); };

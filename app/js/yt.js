@@ -89,6 +89,30 @@ export async function trending(region = REGION) {
   });
 }
 
+/** Top songs by language (1.8.7). Only one-unit calls: no searches, which cost 100 units each. */
+export const LANGS = [
+  { key: "sinhala", label: "Sinhala", title: "Top Sinhala songs" },
+  { key: "english", label: "English", title: "Top English songs" },
+  { key: "hindi", label: "Hindi", title: "Top Hindi songs" },
+];
+/** YouTube's official weekly chart: Top 100 Songs, United States. */
+export const ENGLISH_CHART = "PL4fGSI1pDJn6O1LS0XSdF3RyO0Rq_LDeI";
+export async function top(key) {
+  if (key === "sinhala") return trending("LK");
+  if (key === "hindi") return trending("IN");
+  if (key === "english") {
+    const d = await api("playlistItems", { part: "snippet", playlistId: ENGLISH_CHART, maxResults: 40 }, 6 * 60);
+    return (d.items || []).map((it) => {
+      const vid = it.snippet?.resourceId?.videoId;
+      if (!vid || /deleted video|private video/i.test(it.snippet?.title || "")) return null;
+      const t = tidy(it.snippet.title, it.snippet.videoOwnerChannelTitle);
+      const best = it.snippet?.thumbnails?.maxres || it.snippet?.thumbnails?.high;
+      return { url: songUrl(vid), title: t.title, artist: t.artist, artwork: best?.url || thumb(vid), duration: null };
+    }).filter(Boolean);
+  }
+  return [];
+}
+
 /** Songs in a YouTube or YouTube Music playlist link (one unit per 50 songs). */
 export async function playlist(link) {
   const id = String(link).match(/[?&]list=([A-Za-z0-9_-]+)/)?.[1] || (/^[A-Za-z0-9_-]{12,}$/.test(link) ? link : null);

@@ -26,6 +26,15 @@
       ],
       "versions": [
         {
+          "version": "1.1.0",
+          "buildVersion": "56",
+          "date": "2026-12-18T12:00:00+05:30",
+          "localizedDescription": "Notifications when a friend messages you, what's on top right now in Sinhala and English (add Tamil or Hindi in Settings → Song languages), and the Tunvy name with a capital T.",
+          "downloadURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/ios/Tunvy-iOS-1.1.0.ipa",
+          "size": 1560942,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.0",
           "buildVersion": "55",
           "date": "2026-12-16T21:30:00+05:30",
@@ -38,7 +47,8 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSPhotoLibraryUsageDescription": "Pick a profile picture for your Tunvy account."
+          "NSPhotoLibraryUsageDescription": "Pick a profile picture for your Tunvy account.",
+          "NSUserNotificationsUsageDescription": "Tells you when a friend sends you a message."
         }
       }
     }

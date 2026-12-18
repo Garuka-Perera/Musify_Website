@@ -85,7 +85,7 @@ export function home(el) {
   const p = profile();
   const name = p?.name || "";
   el.append(h("div.hello", null,
-    h("div", null, h("small", { text: "tunvy" }), h("h1", { text: name ? `${greeting()}, ${name}` : greeting() }), h("p", { text: "What do you want to hear?" })),
+    h("div", null, h("small", { text: "Tunvy" }), h("h1", { text: name ? `${greeting()}, ${name}` : greeting() }), h("p", { text: "What do you want to hear?" })),
     p ? h("button", { type: "button", "aria-label": "Account", onclick: () => go("settings") }, avatarEl(p.name, p.color, p.photo, 52)) : h("button.btn.primary.small", { type: "button", onclick: () => authSheet(), text: "Sign in" })));
 
   const lib = library();
@@ -108,9 +108,15 @@ export function home(el) {
   const fol = library().followed || [];
   if (fol.length) el.append(section("Your artists", null, h("div.row", null, fol.slice(0, 20).map((a) => card({ title: a.name, sub: "Artist", round: true, cov: coverEl(a.artwork || songsBy(a.name)[0] || "", "round"), onClick: () => go("artist/" + encodeURIComponent(a.name)) })))));
 
+  // What's on top now, in the languages chosen in Settings (1.8.7).
   if (yt.searchAvailable()) {
-    const holder = skeletonRow(); const sec = section("Trending in Sri Lanka", null, holder); el.append(sec);
-    yt.trending().then((list) => holder.replaceWith(h("div.row", null, list.map((s, i) => songCard(s, list, i))))).catch((e) => holder.replaceWith(h("p.note", { text: e.message })));
+    const langs = (settings().languages || []).filter((k) => yt.LANGS.some((l) => l.key === k));
+    for (const key of langs.length ? langs : ["sinhala", "english"]) {
+      const lang = yt.LANGS.find((l) => l.key === key);
+      const holder = skeletonRow(); el.append(section(lang.title, null, holder));
+      yt.top(key).then((list) => holder.replaceWith(list.length ? h("div.row", null, list.map((s, i) => songCard(s, list, i))) : h("p.note", { text: "Nothing here right now." })))
+        .catch((e) => holder.replaceWith(h("p.note", { text: e.message })));
+    }
   }
   if (!r.length && !lib.likes.length && !lib.playlists.length) {
     el.append(emptyState("sparkle", "Your music starts here", signedIn() ? "Search for a song you love, or like songs in the app on your phone: they'll show up here." : "Sign in with your Tunvy account to bring your library, playlists and friends from your phone.",

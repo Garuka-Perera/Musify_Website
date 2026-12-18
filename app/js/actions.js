@@ -6,7 +6,7 @@ import * as player from "./player.js";
 import { icon, coverEl, openSheet, menu, toast, confirmSheet } from "./ui.js";
 
 export const go = (route) => { location.hash = "#/" + route; };
-export const settings = () => ({ accent: "#B5F23D", autoplay: true, shareActivity: true, calm: false, translateTo: "en", ...store.get("settings", {}) });
+export const settings = () => ({ accent: "#B5F23D", autoplay: true, shareActivity: true, calm: false, translateTo: "en", languages: ["sinhala", "english"], messageAlerts: false, ...store.get("settings", {}) });
 export function setSetting(k, v) { store.set("settings", { ...settings(), [k]: v }); document.dispatchEvent(new CustomEvent("tunvy:settings")); }
 
 export const isLiked = (song) => library().likes.some((s) => s.url === song?.url);

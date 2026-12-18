@@ -105,7 +105,7 @@
   details p { color: var(--sub); line-height: 1.6; margin: 12px 0 0; }
   footer { padding: 70px 0 40px; color: var(--sub); text-align: center; font-size: 14px; }
   footer .brand { justify-content: center; margin-bottom: 10px; color: #fff; }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 70px; }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 70px; }
   .stat { padding: 22px 24px; border-radius: 22px; text-align: left; }
   .stat b { display: block; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.5px; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .stat span { color: var(--sub); font-weight: 600; font-size: 14px; }
@@ -135,7 +135,8 @@
   .news h3 { margin: 18px 0 6px; font-size: 18px; }
   .news ul { margin: 6px 0; padding-left: 20px; color: var(--sub); line-height: 1.7; }
   .news .when { color: var(--sub); font-size: 14px; }
-  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 1100px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .stats .hl { grid-column: 1 / -1; } }
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
   .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); backdrop-filter: blur(10px); display: none; place-items: center; z-index: 50; cursor: zoom-out; padding: 3vw; }
@@ -231,7 +232,7 @@
 
 <nav class="wrap">
   <div class="bar glass">
-    <a class="brand" href="#top"><img src="images/logo.svg" alt="" /> tunvy</a>
+    <a class="brand" href="#top"><img src="images/logo.svg" alt="" /> Tunvy</a>
     <div class="links">
       <a href="#features">Features</a>
       <a href="#android">Android</a>
@@ -290,6 +291,7 @@
     <div class="stat glass hl reveal"><b data-count="total">—</b><span>Total downloads</span></div>
     <div class="stat glass reveal"><b data-count="android">—</b><span>Android downloads</span></div>
     <div class="stat glass reveal"><b data-count="windows">—</b><span>Windows downloads</span></div>
+    <div class="stat glass reveal"><b data-count="ios">—</b><span>iPhone downloads</span></div>
     <div class="stat glass reveal"><b id="stat-version">—</b><span>Latest version</span></div>
   </div>
 </header>
@@ -435,10 +437,11 @@
         <span class="tag">For this device</span>
         <div class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg></div>
         <h3>Tunvy for iPhone</h3>
-        <p class="meta"><span>Version <i data-v="ios">1.0.0</i></span><span>Size <i data-size="ios">1.5 MB</i></span><span data-req="ios">iOS 18+ · with SideStore</span></p>
+        <p class="meta"><span>Version <i data-v="ios">1.1.0</i></span><span>Size <i data-size="ios">1.5 MB</i></span><span data-req="ios">iOS 18+ · with SideStore</span></p>
         <p>Install with SideStore (free, uses your own Apple ID). Add Tunvy's source once and every new version installs from there.</p>
-        <a class="btn primary" id="dl-ios" href="ios/Tunvy-iOS-1.0.0.ipa" download>Download IPA</a>
+        <a class="btn primary" id="dl-ios" href="ios/Tunvy-iOS-1.1.0.ipa" download>Download IPA</a>
         <a class="btn ghost small" id="src-ios" href="sidestore://source?url=https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/ios/source.json" style="margin-top:10px">Add to SideStore</a>
+        <div class="count"><span data-count="ios">—</span> downloads</div>
         <div class="sum" data-sum="ios" data-value="f62bca585592c88e3150f6fdc759c4adb811fcf2642c3aeb077c1293d302172d">SHA-256 <code title="f62bca585592c88e3150f6fdc759c4adb811fcf2642c3aeb077c1293d302172d">f62bca585592c88e3150f6fdc759c4adb811fcf2642c3aeb077c1293d302172d</code><button type="button">Copy</button></div>
         <details class="ios-steps"><summary>How to install on iPhone</summary><ol>
           <li>Install <a href="https://sidestore.io" target="_blank" rel="noopener">SideStore</a> on your iPhone (one time, follow its guide).</li>
@@ -503,7 +506,7 @@
 </section>
 
 <footer class="wrap">
-  <div class="brand"><img src="images/logo.svg" alt="" /> tunvy</div>
+  <div class="brand"><img src="images/logo.svg" alt="" /> Tunvy</div>
   Made with ♥ in Sri Lanka by NIVIZLY · © 2026<br />
   <a href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener">GitHub</a> ·
   <a href="https://github.com/Garuka-Perera/musify-releases" target="_blank" rel="noopener">★ Star</a> ·
@@ -579,7 +582,38 @@
       return list ? html + "</ul>" : html;
     }
 
-    let feed = null, releases = null;
+    let feed = null, releases = null, counter = null;
+
+    // ---------- Download counter (iPhone, and downloads that aren't GitHub release files) ----------
+    // A public counter in Tunvy's Firebase: anyone can read it and add exactly 1 (Firebase rules).
+    const FB_KEY = "AIzaSyBi3oOXQILqwPjkqtJxDWVBy0GEZscCkk0", FB_DOCS = "projects/musify-ba8e8/databases/(default)/documents";
+    async function loadCounter() {
+      try {
+        const r = await fetch(`https://firestore.googleapis.com/v1/${FB_DOCS}/stats/downloads?key=${FB_KEY}`, { cache: "no-store" });
+        const f = r.ok ? (await r.json()).fields || {} : {};
+        const n = (k) => Number(f[k]?.integerValue || 0);
+        counter = { android: n("android"), windows: n("windows"), ios: n("ios") };
+      } catch { counter = counter || { android: 0, windows: 0, ios: 0 }; }
+      render();
+    }
+    function countDownload(kind) {
+      try {
+        fetch(`https://firestore.googleapis.com/v1/${FB_DOCS}:commit?key=${FB_KEY}`, {
+          method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ writes: [{ transform: { document: `${FB_DOCS}/stats/downloads`, fieldTransforms: [{ fieldPath: kind, increment: { integerValue: "1" } }] } }] }),
+        }).catch(() => {});
+      } catch {}
+      if (counter) { counter[kind] = (counter[kind] || 0) + 1; render(); }
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a"); if (!a) return;
+      const id = a.id || "";
+      if (id === "dl-ios" || id === "src-ios") return countDownload("ios");
+      const kind = /android/.test(id) ? "android" : /windows/.test(id) ? "windows" : null;
+      // GitHub already counts its own release files.
+      if (kind && !/\/releases\/(download|latest)/.test(a.href)) countDownload(kind);
+    });
+    loadCounter();
     function render() {
       const info = {};
       for (const k of ["android", "windows"]) {
@@ -595,7 +629,8 @@
         }
         info[k] = {
           version: f.version || (match && versionOf(match.r)) || "",
-          url: f.url || (match && match.a.browser_download_url) || "",
+          // "download" is a copy kept in the releases repo (used until a GitHub release exists).
+          url: f.download || f.url || (match && match.a.browser_download_url) || "",
           size: match && match.a.size, date: match && match.r.published_at,
           digest: (match && /^sha256:/i.test(match.a.digest || "") && match.a.digest.slice(7)) || f.sha256 || "",
           releaseId: match && match.r.id,
@@ -623,8 +658,12 @@
           if (badge) badge.textContent = k === "windows" ? "Coming soon" : "See all releases on GitHub";
         }
       }
-      if (releases) {
-        const all = { android: info.android.total, windows: info.windows.total, total: info.android.total + info.windows.total };
+      if (releases || counter) {
+        // GitHub counts release downloads; the counter adds iPhone downloads and any download
+        // that isn't a GitHub release file (so nothing is counted twice).
+        const c = counter || {};
+        const all = { android: info.android.total + (c.android || 0), windows: info.windows.total + (c.windows || 0), ios: c.ios || 0 };
+        all.total = all.android + all.windows + all.ios;
         $$("[data-count]").forEach((el) => countUp(el, all[el.dataset.count] || 0));
       }
       const top = [info.android, info.windows].filter((i) => i.version).sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
