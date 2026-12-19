@@ -15,7 +15,7 @@
       "bundleIdentifier": "com.garukaperera.musify",
       "developerName": "NIVIZLY",
       "subtitle": "Your sound. Your space.",
-      "localizedDescription": "Tunvy for iPhone: millions of songs that start the moment you tap, synced lyrics with karaoke and translation, a 10-band equalizer with bass boost and reverb, offline downloads, Jams with friends, Ranks, Wrapped, and one Tunvy account shared with Android and Windows.",
+      "localizedDescription": "Songs that used to fail with a source error now play a matching upload instead of skipping, audio streams at the best quality by default, and a Report a bug link in Account.",
       "iconURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/icon-512.png",
       "tintColor": "B5F23D",
       "category": "entertainment",
@@ -25,6 +25,15 @@
         "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/images/phone-library.jpg"
       ],
       "versions": [
+        {
+          "version": "1.1.1",
+          "buildVersion": "57",
+          "date": "2026-12-20T02:15:00+05:30",
+          "localizedDescription": "Songs that used to fail with a source error now play a matching upload instead of skipping, audio streams at the best quality by default, and a Report a bug link in Account.",
+          "downloadURL": "https://raw.githubusercontent.com/Garuka-Perera/Musify_Website/main/ios/Tunvy-iOS-1.1.1.ipa",
+          "size": 1574777,
+          "minOSVersion": "18.0"
+        },
         {
           "version": "1.1.0",
           "buildVersion": "56",
